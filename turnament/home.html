@@ -82,17 +82,35 @@ a{color:inherit;text-decoration:none}.page{width:min(100%,760px);margin:auto;pad
 
 @media(min-width:600px){.page{padding:22px 22px 50px}.hero{padding:32px 30px}.game-card{min-height:165px;padding:18px}.wide-card{min-height:145px}.card-title{font-size:16px}}
 @media(max-width:360px){.page{padding-left:11px;padding-right:11px}.brand-name{font-size:10px}.balance{padding:8px 9px}.cards{gap:9px}.game-card{padding:12px;min-height:140px}.card-title{font-size:12px}}
+
+/* Compact tournament category cards */
+.section{margin-top:20px}
+.section-head{margin-bottom:10px}
+.cards{gap:9px}
+.game-card{min-height:112px;padding:11px 12px;border-radius:15px}
+.game-card:before{width:95px;height:95px;right:-30px;top:-35px}
+.card-symbol{font-size:24px}
+.card-number{font-size:8px}
+.card-title{font-size:12px}
+.card-sub{font-size:8px;margin-top:3px}
+.arrow{width:25px;height:25px;flex-basis:25px;border-radius:8px}
+.wide-card{min-height:96px}
+.wide-card .card-symbol{font-size:28px}
+@media(min-width:600px){
+  .game-card{min-height:125px;padding:13px}
+  .wide-card{min-height:108px}
+  .card-title{font-size:14px}
+}
+@media(max-width:360px){
+  .game-card{min-height:104px;padding:10px}
+  .wide-card{min-height:90px}
+}
+
 </style>
 </head>
 <body>
 <main class="page">
-<header class="topbar">
-<a class="profile-link" href="../tournament-profile.html" aria-label="Open Tournament Profile" title="Profile">
-<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.6-3.5 3.1-5.5 7-5.5s6.4 2 7 5.5"></path></svg>
-</a>
-<div class="brand"><div class="brand-mark">B<span style="color:#ffb4d5">V</span>G</div><div class="brand-name">BOYS VS GIRLS<span>TOURNAMENT ARENA</span></div></div>
-<a class="balance" href="../tournament-profile.html" aria-label="Open Tournament Wallet"><span class="balance-icon">৳</span><span><small>My Balance</small><strong id="balanceAmount">৳ 0.00</strong></span></a>
-</header>
+
 
 
 <section class="flip-section" aria-label="Tournament player and wallet">
