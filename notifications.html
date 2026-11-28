@@ -73,6 +73,8 @@ button,a{font:inherit}button{cursor:pointer;color:inherit}
   display:grid;place-items:center;background:linear-gradient(140deg,#477eff,#955cff 60%,#f35db7);
   color:#fff;font-size:22px;
 }
+/* FIX: hidden fallback must remain hidden despite display:grid above. */
+.avatar-fallback[hidden]{display:none!important}
 .action-badge{
   position:absolute;right:-4px;bottom:-3px;width:25px;height:25px;display:grid;place-items:center;
   border:2px solid #211d42;border-radius:50%;background:#4696ff;color:#fff;font-size:11px;
@@ -105,24 +107,12 @@ button,a{font:inherit}button{cursor:pointer;color:inherit}
 
 /* Advertisement banner */
 .ad-banner-slot{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  width:100%;
-  min-height:50px;
-  margin:12px 0 16px;
-  overflow:hidden;
+  display:flex;justify-content:center;align-items:center;width:100%;
+  min-height:50px;margin:12px 0 16px;overflow:hidden;
 }
 .ad-banner-slot iframe{
-  display:block;
-  width:320px;
-  height:50px;
-  max-width:100%;
-  border:0;
-  overflow:hidden;
-  background:transparent;
+  display:block;width:320px;height:50px;max-width:100%;border:0;overflow:hidden;background:transparent;
 }
-
 .bottom-nav{
   position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;width:100%;max-width:650px;
   display:flex;align-items:center;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
@@ -309,9 +299,7 @@ function notificationDestination(item){
   const username=String(item.actorUsername||"").trim();
   const postId=String(item.postId||"").trim();
 
-  if(action==="friend_request"){
-    return "friends.html?tab=requests";
-  }
+  if(action==="friend_request")return "friends.html?tab=requests";
   if(action==="friend"){
     if(username||actorId){
       const p=new URLSearchParams();
@@ -328,26 +316,16 @@ function notificationDestination(item){
     return "inbox.html"+(p.toString()?"?"+p.toString():"");
   }
   if(action==="like"||action==="comment"||action==="love"){
-    if(postId)return "home.html?postId="+encodeURIComponent(postId);
-    return "home.html";
+    return postId?"home.html?postId="+encodeURIComponent(postId):"home.html";
   }
-  if(action==="follow"){
+  if(action==="follow"||action==="story"){
     if(username||actorId){
       const p=new URLSearchParams();
       if(username)p.set("username",username);
       if(actorId)p.set("userId",actorId);
       return "profile.html?"+p.toString();
     }
-    return "profile.html";
-  }
-  if(action==="story"){
-    if(username||actorId){
-      const p=new URLSearchParams();
-      if(username)p.set("username",username);
-      if(actorId)p.set("userId",actorId);
-      return "profile.html?"+p.toString();
-    }
-    return "discover.html";
+    return action==="story"?"discover.html":"profile.html";
   }
   if(original.post_id)return "home.html?postId="+encodeURIComponent(String(original.post_id));
   if(actorId||username){
@@ -362,8 +340,9 @@ function notificationDestination(item){
 function renderItem(item){
   const action=getAction(item.original);
   const icon=actionIcon(action);
-  const avatarHTML=item.avatar
-    ?'<img class="avatar" src="'+escapeHTML(item.avatar)+'" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+
+  const avatarURL=String(item.avatar||"").trim();
+  const avatarHTML=avatarURL
+    ?'<img class="avatar" src="'+escapeHTML(avatarURL)+'" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'+
       '<span class="avatar-fallback" hidden><i class="fa-solid fa-user"></i></span>'
     :'<span class="avatar-fallback"><i class="fa-solid fa-user"></i></span>';
 
@@ -393,10 +372,7 @@ function renderItem(item){
     </article>`;
 }
 
-/*
- * Adsterra banner. Each banner gets its own iframe so atOptions
- * from one ad does not overwrite another banner's settings.
- */
+/* Each ad uses an isolated iframe to avoid atOptions conflicts. */
 function renderAdBanner(){
   const adDocument = `<!DOCTYPE html>
 <html lang="en">
@@ -404,14 +380,7 @@ function renderAdBanner(){
 <meta charset="UTF-8">
 <meta name="viewport" content="width=320, initial-scale=1">
 <style>
-html,body{
-  margin:0;
-  padding:0;
-  width:320px;
-  height:50px;
-  overflow:hidden;
-  background:transparent;
-}
+html,body{margin:0;padding:0;width:320px;height:50px;overflow:hidden;background:transparent}
 </style>
 </head>
 <body>
@@ -430,15 +399,9 @@ var atOptions = {
 
   return `
     <div class="ad-banner-slot">
-      <iframe
-        title="Advertisement"
-        width="320"
-        height="50"
-        loading="lazy"
-        scrolling="no"
-        sandbox="allow-scripts allow-same-origin"
-        referrerpolicy="no-referrer-when-downgrade"
-        srcdoc="${escapeHTML(adDocument)}">
+      <iframe title="Advertisement" width="320" height="50" loading="lazy"
+        scrolling="no" sandbox="allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer-when-downgrade" srcdoc="${escapeHTML(adDocument)}">
       </iframe>
     </div>`;
 }
@@ -448,10 +411,7 @@ function renderNotificationsWithAds(items){
   let html="";
   items.forEach((item,index)=>{
     html+=renderItem(item);
-
-    if((index+1)%2===0 && index<items.length-1){
-      html+=renderAdBanner();
-    }
+    if((index+1)%2===0 && index<items.length-1)html+=renderAdBanner();
   });
   return html;
 }
@@ -568,7 +528,6 @@ async function loadNotifications(){
     render();
   }catch(error){
     console.error("Notification loading failed:",error);
-
     if(error.status===401||error.message==="LOGIN_REQUIRED"){
       showError("Login required","Your login session may have expired.",true);
     }else{
@@ -616,7 +575,6 @@ async function openNotification(id){
       console.warn("Could not mark notification as read:",error);
     }
   }
-
   location.href=destination;
 }
 
@@ -626,13 +584,11 @@ async function markAllAsRead(){
   try{
     await apiRequest("/notifications/read-all",{method:"PATCH"});
     const now=new Date().toISOString();
-
     notifications.forEach(item=>{
       item.read=true;
       item.original.read_at=item.original.read_at||now;
       item.original.is_read=true;
     });
-
     render();
     showToast("All notifications marked as read.");
   }catch(error){
@@ -640,19 +596,12 @@ async function markAllAsRead(){
   }
 }
 
-$("menuButton").addEventListener("click",()=>{
-  location.href="settings.html";
-});
+$("menuButton").addEventListener("click",()=>{location.href="settings.html"});
 
 $("searchToggle").addEventListener("click",()=>{
   searchPanel.classList.toggle("open");
-
-  if(searchPanel.classList.contains("open")){
-    searchInput.focus();
-  }else{
-    searchInput.value="";
-    render();
-  }
+  if(searchPanel.classList.contains("open"))searchInput.focus();
+  else{searchInput.value="";render();}
 });
 
 searchInput.addEventListener("input",render);
