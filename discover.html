@@ -20,7 +20,7 @@ body{min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;b
 button,input,textarea{font:inherit}
 button{cursor:pointer;color:inherit}
 [hidden]{display:none!important}
-.app{max-width:650px;margin:auto;min-height:100dvh;padding-bottom:90px;background:#101329b8;border-inline:1px solid #ffffff08}
+.app{max-width:650px;margin:auto;min-height:100dvh;padding-bottom:68px;background:#101329b8;border-inline:1px solid #ffffff08}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;min-height:52px;padding:6px 10px;background:linear-gradient(110deg,#102c54ee,#3a1a48ee,#641d4bee);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .brand{font-size:22px;font-weight:900;letter-spacing:-.7px;white-space:nowrap;text-align:center;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 #results{padding:0 0 10px}
@@ -36,17 +36,13 @@ button{cursor:pointer;color:inherit}
 .content{padding:0 14px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 .media{width:100%;background:#080914;display:flex;align-items:center;justify-content:center;position:relative}
 .media video{display:block;width:100%;max-height:75vh;object-fit:contain;background:#080914}
-.stats{display:flex;align-items:center;gap:20px;padding:9px 14px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
-.stats span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.stats i{font-size:17px;color:var(--blue)}
-.stats .comments-icon{color:var(--pink)}
-.stats .share-stat-icon{color:#37a8ff}
-.card-actions{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:8px 7px;border-top:1px solid var(--border)}
-.action-button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 4px;border:0;border-radius:9px;background:transparent;color:#e7e4f5;font-size:15px;font-weight:700}
-.action-button i{font-size:20px}
-.action-button:active{background:#ffffff12}
-.action-button.loved{color:#ff5b83}
-.action-button:disabled{opacity:.5;cursor:wait}
+.post-engagement{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:8px 7px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.post-engagement .views-count,.post-engagement .action-button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 2px;border:0;border-radius:8px;background:transparent;color:#e7e4f5;font-size:14px;font-weight:700;white-space:nowrap}
+.post-engagement .views-count i{font-size:19px;color:var(--blue)}
+.post-engagement .action-button i{font-size:20px}
+.post-engagement .action-button:active{background:#ffffff12}
+.post-engagement .action-button.loved{color:#ff5b83}
+.post-engagement .action-button:disabled{opacity:.5;cursor:wait}
 .comment-modal{display:none;position:fixed;inset:0;z-index:110;background:#080a18c9;align-items:flex-end;justify-content:center;padding:10px}
 .comment-modal.open{display:flex}
 .comment-dialog{width:100%;max-width:460px;max-height:82dvh;overflow:auto;background:linear-gradient(145deg,#202343,#19172f);border:1px solid #ffffff25;border-radius:17px;padding:16px}
@@ -67,8 +63,8 @@ button{cursor:pointer;color:inherit}
 .state{text-align:center;padding:38px 18px;color:var(--muted);line-height:1.8;background:#191b3580;margin:0 10px 12px;border:1px solid var(--border);border-radius:16px}
 .state>i{font-size:25px;color:var(--cyan);margin-bottom:8px}
 .secondary{padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#168cff,#862dff,#ff248c);color:white;border:0;font-weight:700}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:650px;display:flex;justify-content:space-around;align-items:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#121a35f5,#29172ff5,#351735f5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
-.nav-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;color:#ffffffb8;font-size:11px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:650px;height:60px;display:flex;justify-content:space-around;align-items:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#121a35f5,#29172ff5,#351735f5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.nav-item{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;color:#ffffffb8;font-size:11px;padding:2px 0}
 .nav-item i{font-size:21px}
 .nav-item.active{color:var(--pink)}
 .nav-item.active i{filter:drop-shadow(0 0 7px #ff248c77)}
@@ -234,7 +230,11 @@ function timeAgo(value){
   if(hours<24)return hours+"h ago";
   const days=Math.floor(hours/24);
   if(days<7)return days+"d ago";
-  return date.toLocaleDateString();
+  const weeks=Math.floor(days/7);
+  if(weeks<5)return weeks+"w ago";
+  const months=Math.floor(days/30);
+  if(months<12)return months+"mo ago";
+  return Math.floor(days/365)+"y ago";
 }
 
 /* Share modal */
@@ -457,10 +457,8 @@ function render(){
         <header class="card-head">${avatar}<div class="user-info">${name}<div class="time">${esc(timeAgo(video.created))} · <i class="fa-solid fa-earth-americas"></i></div></div></header>
         ${video.content?`<div class="content">${esc(video.content)}</div>`:""}
         ${media}
-        <div class="stats">
-          <span aria-label="Views"><i class="fa-regular fa-eye"></i> ${video.views}</span>
-        </div>
-        <div class="card-actions">
+        <div class="post-engagement">
+          <span class="views-count" aria-label="Views"><i class="fa-regular fa-eye"></i><b>${video.views}</b></span>
           <button class="action-button ${video.myReaction==="love"?"loved":""}" type="button" data-react-post="${esc(video.id)}" aria-label="Love" aria-pressed="${video.myReaction==="love"}"><i class="fa-solid fa-heart"></i><span>${video.love}</span></button>
           <button class="action-button" type="button" data-comment-post="${esc(video.id)}" aria-label="Comment"><i class="fa-regular fa-comment"></i><span>${video.comments}</span></button>
           <button class="action-button" type="button" data-share-post="${esc(video.id)}" aria-label="Share"><i class="fa-solid fa-share"></i><span>${video.shares}</span></button>
