@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d1c">
+<meta name="description" content="BOYS VS GIRLS Tournament Arena">
+<title>Tournament Arena | BOYS VS GIRLS</title>
+<style>
+:root{--bg:#080d1c;--text:#f7f8ff;--muted:#9aa8c2;--blue:#36a8ff;--pink:#ff4e9b;--gold:#ffc857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(43,113,255,.20),transparent 34rem),radial-gradient(ellipse at 92% 16%,rgba(255,56,143,.13),transparent 30rem),var(--bg)}
+a{color:inherit;text-decoration:none}.page{width:min(100%,760px);margin:auto;padding:16px 15px 42px}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.profile-link{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#263b65,#14223e);border:1px solid rgba(125,174,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.22);flex:0 0 44px}
+.profile-link svg{width:22px;height:22px;stroke:#dceaff}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;margin-left:12px}.brand-mark{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#765cff);font-weight:950;font-size:15px;box-shadow:0 5px 18px rgba(54,168,255,.25)}
+.brand-name{font-size:12px;line-height:1.15;font-weight:900;letter-spacing:1.2px}.brand-name span{display:block;color:#9fb5d8;font-size:9px;letter-spacing:2px;margin-top:4px}
+.balance{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(255,200,87,.16),rgba(255,145,52,.08));border:1px solid rgba(255,200,87,.28);min-height:43px;flex:0 0 auto}
+.balance-icon{width:25px;height:25px;border-radius:9px;background:rgba(255,200,87,.17);display:grid;place-items:center;color:var(--gold);font-size:15px}
+.balance small{display:block;color:#c5b58e;font-size:9px;letter-spacing:1px;text-transform:uppercase}.balance strong{display:block;color:#ffe0a0;font-size:13px;margin-top:1px}
+.hero{position:relative;overflow:hidden;border-radius:25px;padding:25px 21px 23px;margin-bottom:27px;background:linear-gradient(115deg,#142b50 0%,#172344 52%,#311d4c 100%);border:1px solid rgba(132,174,255,.18);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:190px;height:190px;right:-45px;top:-90px;background:rgba(55,169,255,.15);filter:blur(2px)}.hero:after{width:130px;height:130px;right:55px;bottom:-95px;background:rgba(255,78,155,.16)}
+.hero-content{position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:7px;color:#a9caff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:#54f0a0;box-shadow:0 0 10px #54f0a0}
+.hero h1{font-size:clamp(25px,6vw,35px);line-height:1.08;margin:13px 0 8px;font-weight:950;letter-spacing:-.8px}.hero h1 span{background:linear-gradient(90deg,#64c7ff,#ff83c0);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:0;color:#bdcbe2;font-size:12px;line-height:1.6;max-width:360px}
+.section{margin-top:25px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px}.section-title{display:flex;align-items:center;gap:10px}
+.game-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#1b2944;border:1px solid rgba(255,255,255,.09)}
+.section-title h2{font-size:16px;margin:0;font-weight:900;letter-spacing:.3px}.section-title p{margin:3px 0 0;color:var(--muted);font-size:10px}.count{font-size:10px;color:#91a3c2;background:#17223a;padding:6px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.09)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game-card{min-height:150px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:15px;border-radius:19px;background:linear-gradient(145deg,rgba(26,41,68,.98),rgba(15,24,43,.98));border:1px solid rgba(255,255,255,.09);transition:transform .2s,border-color .2s,box-shadow .2s;isolation:isolate}
+.game-card:before{content:"";position:absolute;z-index:-1;width:125px;height:125px;border-radius:50%;right:-38px;top:-45px;background:var(--glow,rgba(54,168,255,.18));filter:blur(1px)}
+.game-card:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--accent,#36a8ff),transparent)}
+.game-card:active{transform:scale(.975)}.game-card:hover{border-color:rgba(111,180,255,.42);box-shadow:0 10px 26px rgba(0,0,0,.22);transform:translateY(-2px)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.card-symbol{font-size:30px;line-height:1}.card-number{font-size:9px;color:#9aacc9;letter-spacing:1.4px;font-weight:800}
+.card-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:7px}.card-title{font-size:14px;font-weight:900;line-height:1.25;letter-spacing:.2px}.card-sub{font-size:9px;color:#9aa9c2;margin-top:5px;letter-spacing:.8px}.arrow{width:29px;height:29px;flex:0 0 29px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#dceaff;font-size:17px}
+.ff{--accent:#ff9b45;--glow:rgba(255,139,56,.19)}.cs{--accent:#5b9dff;--glow:rgba(67,139,255,.2)}.world{--accent:#d46cff;--glow:rgba(185,83,255,.2)}.pubg{--accent:#e5b94d;--glow:rgba(226,173,48,.2)}.uefa{--accent:#48baff;--glow:rgba(52,158,255,.22)}
+.wide-card{grid-column:1/-1;min-height:132px}.wide-card .card-symbol{font-size:35px}
+.footer{text-align:center;color:#657592;font-size:10px;margin-top:32px;letter-spacing:.5px}.footer strong{color:#9aabc7}
+@media(min-width:600px){.page{padding:22px 22px 50px}.hero{padding:32px 30px}.game-card{min-height:165px;padding:18px}.wide-card{min-height:145px}.card-title{font-size:16px}}
+@media(max-width:360px){.page{padding-left:11px;padding-right:11px}.brand-name{font-size:10px}.balance{padding:8px 9px}.cards{gap:9px}.game-card{padding:12px;min-height:140px}.card-title{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="topbar">
+<a class="profile-link" href="../profile.html" aria-label="Open Profile" title="Profile">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.6-3.5 3.1-5.5 7-5.5s6.4 2 7 5.5"></path></svg>
+</a>
+<div class="brand"><div class="brand-mark">B<span style="color:#ffb4d5">V</span>G</div><div class="brand-name">BOYS VS GIRLS<span>TOURNAMENT ARENA</span></div></div>
+<a class="balance" href="../wallet.html" aria-label="Open Wallet"><span class="balance-icon">৳</span><span><small>My Balance</small><strong id="balanceAmount">৳ 0.00</strong></span></a>
+</header>
+
+<section class="hero"><div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> COMPETE • PLAY • WIN</div><h1>CHOOSE YOUR <span>ARENA</span></h1><p>Select your favourite game and explore the tournaments. Join the battle and show your skills!</p></div></section>
+
+<section class="section" aria-labelledby="freefire-title">
+<div class="section-head"><div class="section-title"><div class="game-icon">🔥</div><div><h2 id="freefire-title">FREE FIRE</h2><p>Battle Royale & Clash Squad</p></div></div><span class="count">03 TOURNAMENTS</span></div>
+<div class="cards">
+<a class="game-card ff" href="br-squad.html"><div class="card-top"><span class="card-symbol">🎯</span><span class="card-number">01 / FF</span></div><div class="card-bottom"><div><div class="card-title">BR SQUAD</div><div class="card-sub">BATTLE ROYALE</div></div><span class="arrow">›</span></div></a>
+<a class="game-card cs" href="cs-squad.html"><div class="card-top"><span class="card-symbol">⚔️</span><span class="card-number">02 / FF</span></div><div class="card-bottom"><div><div class="card-title">CS SQUAD</div><div class="card-sub">CLASH SQUAD</div></div><span class="arrow">›</span></div></a>
+<a class="game-card world wide-card" href="ff-world-cup.html"><div class="card-top"><span class="card-symbol">🏆</span><span class="card-number">03 / FF</span></div><div class="card-bottom"><div><div class="card-title">FF-WORLD CUP</div><div class="card-sub">THE ULTIMATE FREE FIRE CHAMPIONSHIP</div></div><span class="arrow">›</span></div></a>
+</div></section>
+
+<section class="section" aria-labelledby="pubg-title">
+<div class="section-head"><div class="section-title"><div class="game-icon">🪖</div><div><h2 id="pubg-title">PUBG</h2><p>Survival • Strategy • Victory</p></div></div><span class="count">01 TOURNAMENT</span></div>
+<div class="cards"><a class="game-card pubg wide-card" href="pubg-world-cup.html"><div class="card-top"><span class="card-symbol">🏅</span><span class="card-number">01 / PUBG</span></div><div class="card-bottom"><div><div class="card-title">PUBG-WORLD CUP</div><div class="card-sub">BATTLE FOR THE TOP SPOT</div></div><span class="arrow">›</span></div></a></div>
+</section>
+
+<section class="section" aria-labelledby="football-title">
+<div class="section-head"><div class="section-title"><div class="game-icon">⚽</div><div><h2 id="football-title">FOOTBALL</h2><p>Club competition arena</p></div></div><span class="count">01 TOURNAMENT</span></div>
+<div class="cards"><a class="game-card uefa wide-card" href="uefa-champion-league.html"><div class="card-top"><span class="card-symbol">🌟</span><span class="card-number">01 / FOOTBALL</span></div><div class="card-bottom"><div><div class="card-title">UEFA CHAMPION LEUGE</div><div class="card-sub">EUROPEAN FOOTBALL SHOWDOWN</div></div><span class="arrow">›</span></div></a></div>
+</section>
+<footer class="footer">POWERED BY <strong>BOYS VS GIRLS</strong> • TOURNAMENT ARENA</footer>
+</main>
+<script>
+/* Connect this display to the server wallet API.
+   Do not store wallet balances in LocalStorage. */
+</script>
+</body>
+</html>
