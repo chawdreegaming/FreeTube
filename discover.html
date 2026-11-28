@@ -134,7 +134,8 @@ let allVideos=[];
 let toastTimer=null;
 let videoObserver=null;
 let nativeAdRefreshTimer=null;
-let selectedSharePost=null;\nlet selectedCommentPost=null;
+let selectedSharePost=null;
+let selectedCommentPost=null;
 
 function go(page){location.href=page}
 function token(){try{return localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem(TOKEN_KEY)||""}catch(_){return""}}
