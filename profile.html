@@ -319,24 +319,38 @@ input[type=file]{display:none}
 .comment-form input{min-width:0;flex:1;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--text);outline:none}
 .comment-form button{border:0;border-radius:9px;padding:0 13px;background:var(--gradient);color:#17142e;font-weight:900}
 
-</style>
+
+/* Updated compact profile header and in-page Profile Settings */
+.profile-topbar{height:62px;padding:8px 14px;display:grid;grid-template-columns:44px 1fr 44px;gap:8px;background:rgba(10,9,18,.94);border-bottom:1px solid rgba(255,255,255,.08)}
+.profile-topbar .icon-button{width:44px;height:44px;border-radius:50%;background:#292833;border:1px solid rgba(255,255,255,.13);font-size:17px}
+.topbar-page-title{text-align:center;font-size:20px;font-weight:850;letter-spacing:-.3px;color:#fff}
+.menu-button-top{justify-self:end}
+.profile-settings-screen{display:none;position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;padding-bottom:30px}
+.profile-settings-screen.open{display:block}
+.profile-settings-header{height:62px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:8px 14px;background:rgba(10,9,18,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
+.profile-settings-header h2{text-align:center;font-size:18px}
+.profile-settings-header .icon-button{width:44px;height:44px;border-radius:50%;background:#292833;border:1px solid var(--border)}
+.settings-header-spacer{width:44px}
+.profile-settings-body{max-width:650px;margin:0 auto;padding:20px 16px}
+.settings-intro{color:var(--muted);font-size:13px;line-height:1.65;margin:0 2px 16px}
+.settings-option{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 13px;margin:10px 0;background:linear-gradient(145deg,rgba(34,32,59,.96),rgba(24,23,45,.96));border:1px solid var(--border);border-radius:14px;color:var(--text)}
+.settings-option:active{transform:scale(.99);background:rgba(167,139,250,.13)}
+.settings-option-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:rgba(167,139,250,.14);color:#c4aaff;font-size:17px}
+.settings-option-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.settings-option-copy strong{font-size:14px;font-weight:850}
+.settings-option-copy small{font-size:11px;color:var(--muted);line-height:1.5}
+.settings-chevron{color:var(--muted);font-size:12px}
+@media(max-width:380px){.topbar-page-title{font-size:18px}.profile-topbar{padding-left:10px;padding-right:10px}}
+\n</style>
 </head>
 
 <body>
 <div class="app">
 
-<header class="topbar">
-  <a class="brand" href="home.html" aria-label="Boys vs Girls home">
-    <span class="brand-logo"><i class="fa-solid fa-users"></i></span>
-    <span>
-      <span class="brand-title"><span class="boys">Boys</span> vs <span class="girls">Girls 💙💗</span></span>
-      <span class="brand-subtitle">Your profile, your story</span>
-    </span>
-  </a>
-  <div class="top-actions">
-    <button class="icon-button" id="messagesButton" aria-label="Messages" title="Messages" type="button"><i class="fa-regular fa-paper-plane"></i></button>
-    <button class="icon-button" id="menuToggle" aria-label="Open settings" title="Settings" type="button"><i class="fa-solid fa-bars"></i></button>
-  </div>
+<header class="topbar profile-topbar">
+  <button class="icon-button back-button" id="backButton" type="button" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i></button>
+  <div class="topbar-page-title">Boys vs Girl</div>
+  <button class="icon-button menu-button-top" id="menuToggle" type="button" aria-label="Open profile settings" title="Profile settings"><i class="fa-solid fa-ellipsis-vertical"></i></button>
 </header>
 
 <section class="cover-container">
@@ -450,6 +464,37 @@ input[type=file]{display:none}
     </form>
   </div>
 </div>
+
+<section class="profile-settings-screen" id="profileSettingsScreen" aria-hidden="true">
+  <header class="profile-settings-header">
+    <button class="icon-button" id="closeProfileSettings" type="button" aria-label="Back to profile"><i class="fa-solid fa-arrow-left"></i></button>
+    <h2>Profile Settings</h2>
+    <span class="settings-header-spacer"></span>
+  </header>
+  <div class="profile-settings-body">
+    <p class="settings-intro">Manage how your profile works and how people interact with it.</p>
+    <button class="settings-option" id="professionalToolsOption" type="button">
+      <span class="settings-option-icon"><i class="fa-solid fa-chart-line"></i></span>
+      <span class="settings-option-copy"><strong>Professional tools</strong><small>Tools and insights for managing your profile</small></span>
+      <i class="fa-solid fa-chevron-right settings-chevron"></i>
+    </button>
+    <button class="settings-option" id="profileContentOption" type="button">
+      <span class="settings-option-icon"><i class="fa-regular fa-images"></i></span>
+      <span class="settings-option-copy"><strong>Profile content</strong><small>Manage your posts, photos and profile information</small></span>
+      <i class="fa-solid fa-chevron-right settings-chevron"></i>
+    </button>
+    <button class="settings-option" id="sharingOption" type="button">
+      <span class="settings-option-icon"><i class="fa-solid fa-share-nodes"></i></span>
+      <span class="settings-option-copy"><strong>Sharing</strong><small>Share your profile with friends</small></span>
+      <i class="fa-solid fa-chevron-right settings-chevron"></i>
+    </button>
+    <button class="settings-option" id="privacyOption" type="button">
+      <span class="settings-option-icon"><i class="fa-solid fa-lock"></i></span>
+      <span class="settings-option-copy"><strong>Privacy</strong><small>Manage your privacy and account settings</small></span>
+      <i class="fa-solid fa-chevron-right settings-chevron"></i>
+    </button>
+  </div>
+</section>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -694,7 +739,41 @@ function openEditModal(){
 }
 function closeModal(){$("editModal").classList.remove("open")}
 
-$("menuToggle").addEventListener("click",()=>location.href="settings.html");
+function openProfileSettings(){
+ const screen=$("profileSettingsScreen");
+ screen.classList.add("open");
+ screen.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+}
+function closeProfileSettings(){
+ const screen=$("profileSettingsScreen");
+ screen.classList.remove("open");
+ screen.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";
+}
+$("menuToggle").addEventListener("click",openProfileSettings);
+$("closeProfileSettings").addEventListener("click",closeProfileSettings);
+$("backButton").addEventListener("click",()=>{
+ if(history.length>1)history.back();else location.href="home.html";
+});
+$("professionalToolsOption").addEventListener("click",()=>{
+ closeProfileSettings();
+ if(isOwnProfile&&isAdminAccount)location.href="admin.html";
+ else notify("Professional tools are not available for this account yet.");
+});
+$("profileContentOption").addEventListener("click",()=>{
+ closeProfileSettings();activateProfileTab("posts");
+ $("postsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("sharingOption").addEventListener("click",async()=>{
+ const url=location.href;
+ try{
+  if(navigator.share)await navigator.share({title:"Boys vs Girl Profile",url});
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);notify("Profile link copied.");}
+  else{window.prompt("Copy your profile link:",url);}
+ }catch(error){if(error.name!=="AbortError")notify("Could not share profile link.");}
+});
+$("privacyOption").addEventListener("click",()=>location.href="settings.html");
 $("messagesButton").addEventListener("click",()=>location.href="inbox.html");
 $("editButton").addEventListener("click",openEditModal);
 $("homeButton").addEventListener("click",()=>location.href="home.html");
@@ -707,7 +786,7 @@ $("messageButton").addEventListener("click",openMessage);
 $("retrySessionButton").addEventListener("click",loadProfile);
 $("closeEdit").addEventListener("click",closeModal);
 document.querySelectorAll("[data-edit]").forEach(button=>button.addEventListener("click",openEditModal));
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeModal();closeProfileSettings()}});
 
 $("editForm").addEventListener("submit",async event=>{
  event.preventDefault();
