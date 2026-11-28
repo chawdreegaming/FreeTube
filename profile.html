@@ -169,13 +169,13 @@ input[type=file]{display:none}
 .post-card:last-child{border-bottom:0;padding-bottom:0}
 .post-author{display:flex;align-items:center;gap:9px;margin-bottom:10px;cursor:pointer;min-width:0}
 .post-author img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--panel2)}
-.post-author strong{font-size:12px;overflow-wrap:anywhere}
+.post-author-info{display:flex;flex-direction:column;gap:2px;min-width:0}.post-author strong{font-size:12px;overflow-wrap:anywhere}.post-time{font-size:10px;color:var(--muted);line-height:1.2}
 .post-content{font-size:14px;line-height:1.7;white-space:pre-wrap;margin:8px 0;color:#f0edff}
 .post-card img.post-media,.post-card video.post-media{
   display:block;width:100%;max-height:420px;object-fit:contain;
   margin-top:10px;border-radius:12px;background:#090815;
 }
-.post-metadata{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.post-metadata{display:none}
 .post-metadata span{display:flex;align-items:center;gap:5px}
 .post-metadata .fa-heart{color:var(--pink)}
 .post-metadata .fa-comment{color:var(--blue)}
@@ -305,11 +305,11 @@ input[type=file]{display:none}
   .nav-item{font-size:9px}
 }
 
-.post-actions{display:flex;align-items:center;gap:0;margin-top:10px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 0}
+.post-actions{display:flex;align-items:center;gap:0;margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 0}
 .post-action{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:9px;background:transparent;color:#c9c5df;font-size:13px;font-weight:800}
 .post-action:hover{background:rgba(255,255,255,.06);color:#fff}
 .post-action.loved{color:var(--pink)}
-.post-action i{font-size:16px}
+.post-action i{font-size:19px}.post-action span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .post-comments{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.12)}
 .post-comments[hidden]{display:none}
 .comment-list{display:grid;gap:9px;margin-bottom:10px}
@@ -824,9 +824,25 @@ async function loadPostsForViewedUser(){
    const author=document.createElement("div");author.className="post-author";
    const avatar=document.createElement("img");avatar.alt="Profile picture";
    setImageSource(avatar,firstNonEmpty(authorData.avatar_url,authorData.avatar,post.avatar_url),DEFAULT_AVATAR);
+   const authorInfo=document.createElement("div");authorInfo.className="post-author-info";
    const displayName=document.createElement("strong");
    displayName.textContent=firstNonEmpty(post.display_name,authorData.display_name,authorData.name,authorName);
-   author.append(avatar,displayName);
+   const postTime=document.createElement("span");postTime.className="post-time";
+   const createdValue=post.created_at||post.createdAt||post.timestamp;
+   function relativePostTime(value){
+    if(!value)return "";
+    const d=new Date(value);if(Number.isNaN(d.getTime()))return "";
+    const seconds=Math.max(0,Math.floor((Date.now()-d.getTime())/1000));
+    if(seconds<60)return "Just now";
+    if(seconds<3600)return Math.floor(seconds/60)+"m ago";
+    if(seconds<86400)return Math.floor(seconds/3600)+"h ago";
+    if(seconds<604800)return Math.floor(seconds/86400)+"d ago";
+    if(seconds<2592000)return Math.floor(seconds/604800)+"w ago";
+    if(seconds<31536000)return Math.floor(seconds/2592000)+"mo ago";
+    return Math.floor(seconds/31536000)+"y ago";
+   }
+   postTime.textContent=relativePostTime(createdValue);
+   authorInfo.append(displayName,postTime);author.append(avatar,authorInfo);
    author.addEventListener("click",()=>{
     const params=new URLSearchParams({username:authorName});
     const uid=postUserId(post);if(uid)params.set("userId",String(uid));
@@ -848,37 +864,21 @@ async function loadPostsForViewedUser(){
     else media.loading="lazy";
     card.append(media)
    }
-   const meta=document.createElement("div");meta.className="post-metadata muted";
    const initialReactionCounts=post.reaction_counts||{};
    const loveCount=Number(initialReactionCounts.love??post.love_count??post.like_count)||0;
    const commentCount=Number(post.comment_count)||0;
-   const viewCount=Number(post.view_count)||0;
-   const loveMeta=document.createElement("span");
-   const loveMetaIcon=document.createElement("i");loveMetaIcon.className="fa-solid fa-heart";
-   const loveMetaValue=document.createTextNode(" "+loveCount);
-   loveMeta.append(loveMetaIcon,loveMetaValue);
-   const commentMeta=document.createElement("span");
-   const commentMetaIcon=document.createElement("i");commentMetaIcon.className="fa-regular fa-comment";
-   const commentMetaValue=document.createTextNode(" "+commentCount);
-   commentMeta.append(commentMetaIcon,commentMetaValue);
-   const viewMeta=document.createElement("span");
-   const viewMetaIcon=document.createElement("i");viewMetaIcon.className="fa-regular fa-eye";
-   viewMeta.append(viewMetaIcon,document.createTextNode(" "+viewCount));
-   meta.append(loveMeta,commentMeta,viewMeta);
-   if(!card.dataset.hasMedia)card.dataset.hasMedia="0";
-   card.append(meta);
-
+   const shareCount=Number(post.share_count)||0;
    const postId=String(post.id??post.post_id??"");
    const actions=document.createElement("div");actions.className="post-actions";
    const loveButton=document.createElement("button");loveButton.type="button";
    const initiallyLoved=post.reaction==="love"||post.my_reaction==="love"||post.liked===true;
    loveButton.className="post-action"+(initiallyLoved?" loved":"");
    loveButton.setAttribute("aria-pressed",String(initiallyLoved));
-   loveButton.innerHTML='<i class="fa-solid fa-heart"></i><span>Love</span>';
+   loveButton.innerHTML='<i class="fa-solid fa-heart"></i><span>'+loveCount+'</span>';
    const commentButton=document.createElement("button");commentButton.type="button";commentButton.className="post-action";
-   commentButton.innerHTML='<i class="fa-regular fa-comment"></i><span>Comment</span>';
+   commentButton.innerHTML='<i class="fa-regular fa-comment"></i><span>'+commentCount+'</span>';
    const shareButton=document.createElement("button");shareButton.type="button";shareButton.className="post-action";
-   shareButton.innerHTML='<i class="fa-solid fa-share"></i><span>Share</span>';
+   shareButton.innerHTML='<i class="fa-solid fa-share"></i><span>'+shareCount+'</span>';
    actions.append(loveButton,commentButton,shareButton);card.append(actions);
 
    const commentsBox=document.createElement("section");commentsBox.className="post-comments";commentsBox.hidden=true;
@@ -898,7 +898,7 @@ async function loadPostsForViewedUser(){
      loveButton.classList.toggle("loved",loved);
      loveButton.setAttribute("aria-pressed",String(loved));
      const counts=result.reaction_counts||{};
-     loveMetaValue.textContent=" "+(Number(counts.love)||0);
+     loveButton.querySelector("span").textContent=String(Number(counts.love)||0);
     }catch(error){notify("Love failed: "+error.message)}
     finally{loveButton.disabled=false}
    });
@@ -938,7 +938,7 @@ async function loadPostsForViewedUser(){
      if(!commentsLoaded){commentList.replaceChildren();commentsLoaded=true}
      commentList.append(line);
      commentInput.value="";
-     commentMetaValue.textContent=" "+((Number(commentMetaValue.textContent.trim())||0)+1);
+     const commentCountNode=commentButton.querySelector("span");commentCountNode.textContent=String((Number(commentCountNode.textContent)||0)+1);
     }catch(error){notify("Comment failed: "+error.message)}
     finally{sendComment.disabled=false}
    });
@@ -952,16 +952,10 @@ async function loadPostsForViewedUser(){
     try{
      const result=await apiRequest("/posts/"+encodeURIComponent(postId)+"/share",{method:"POST",body:JSON.stringify({caption})});
      notify(result.message||"Post shared to your profile.");
-     shareButton.querySelector("span").textContent="Shared";
+     const shareCountNode=shareButton.querySelector("span");shareCountNode.textContent=String(Number(result.share_count)||((Number(shareCountNode.textContent)||0)+1));
     }catch(error){notify("Share failed: "+error.message)}
     finally{shareButton.disabled=false}
    });
-   if(post.created_at){
-    const dateText=document.createElement("p");dateText.className="muted";dateText.style.marginTop="8px";
-    const date=new Date(post.created_at);
-    dateText.textContent=Number.isNaN(date.getTime())?String(post.created_at):date.toLocaleString();
-    card.append(dateText)
-   }
    box.append(card)
   })
  }catch(error){
