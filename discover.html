@@ -36,14 +36,17 @@ button{cursor:pointer;color:inherit}
 .content{padding:0 14px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 .media{width:100%;background:#080914;display:flex;align-items:center;justify-content:center;position:relative}
 .media video{display:block;width:100%;max-height:75vh;object-fit:contain;background:#080914}
-.stats{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:11px 14px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
-.stats i{color:var(--blue)}
+.stats{display:flex;align-items:center;gap:22px;padding:10px 14px;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+.stats span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.stats i{font-size:17px;color:var(--blue)}
 .stats .comments-icon{color:var(--pink)}
-.card-actions{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--border)}
-.share-button{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09;color:#d9d8ff;font-size:13px;font-weight:800}
-.share-button:active{background:#862dff35}
-.share-button i{color:#9b8cff}
-.share-button:disabled{opacity:.5;cursor:wait}
+.stats .share-stat-icon{color:#37a8ff}
+.card-actions{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:9px 8px;border-top:1px solid var(--border)}
+.action-button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 4px;border:0;border-radius:9px;background:transparent;color:#e7e4f5;font-size:15px;font-weight:700}
+.action-button i{font-size:20px}
+.action-button:active{background:#ffffff12}
+.action-button.loved{color:#ff5b83}
+.action-button:disabled{opacity:.5;cursor:wait}
 .native-ad-slot{display:none;width:100%;height:430px;min-height:430px;margin:10px 0 14px;padding:0;border:0;overflow:hidden;background:transparent;position:relative}
 .native-ad-slot.android-ad-enabled{display:block}
 .native-ad-label,.native-ad-placeholder{display:none!important}
@@ -75,6 +78,17 @@ button{cursor:pointer;color:inherit}
 .share-cancel{background:#ffffff0c;border:1px solid #ffffff20}
 .share-submit{background:var(--gradient);border:0;color:white}
 .share-submit:disabled{opacity:.5;cursor:wait}
+.comment-modal{display:none;position:fixed;inset:0;z-index:110;background:#080a18c9;align-items:flex-end;justify-content:center;padding:10px}
+.comment-modal.open{display:flex}
+.comment-dialog{width:100%;max-width:460px;max-height:82dvh;overflow:auto;background:linear-gradient(145deg,#202343,#19172f);border:1px solid #ffffff25;border-radius:17px;padding:16px}
+.comment-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.comment-close{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12}
+.comment-list{max-height:48dvh;overflow:auto}
+.comment-item{padding:10px 2px;border-bottom:1px solid #ffffff18;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.comment-item strong{display:block;margin-bottom:3px}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-input{flex:1;min-width:0;padding:11px;border:1px solid #ffffff25;border-radius:10px;background:#11142b;color:#fff;outline:none}
+.comment-send{padding:0 15px;border:0;border-radius:10px;background:var(--gradient);font-weight:700}
 @media(max-width:360px){.topbar{height:48px;min-height:48px;padding:5px 8px}.brand{font-size:20px}.nav-item{font-size:10px}.nav-item i{font-size:20px}}
 </style>
 </head>
@@ -120,7 +134,7 @@ let allVideos=[];
 let toastTimer=null;
 let videoObserver=null;
 let nativeAdRefreshTimer=null;
-let selectedSharePost=null;
+let selectedSharePost=null;\nlet selectedCommentPost=null;
 
 function go(page){location.href=page}
 function token(){try{return localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem(TOKEN_KEY)||""}catch(_){return""}}
@@ -172,7 +186,9 @@ function normalize(post){
     avatar:post.avatar_url||post.avatar||post.profile_picture||author.avatar_url||FALLBACK_AVATAR,
     content:post.content||post.text||"",
     src,type,
-    likes:count(post.like_count??post.likes_count??post.likes),
+    reactions:count(post.reaction_count??post.reactions_count??post.like_count??post.likes_count??post.likes),
+    love:count(post.reaction_counts?.love??post.love_count??post.like_count??post.likes_count??post.likes),
+    myReaction:String(post.my_reaction||post.reaction||""),
     comments:count(post.comment_count??post.comments_count??post.comments),
     views:count(post.view_count??post.views_count??post.views),
     shares:count(post.share_count??post.shares_count??post.shares),
@@ -224,8 +240,8 @@ async function submitShare(){
     selectedSharePost.shares=updatedCount;
     const card=document.getElementById("video-"+CSS.escape(selectedSharePost.id));
     if(card){
-      const shareStat=card.querySelector("[data-share-count]");
-      if(shareStat)shareStat.innerHTML='<i class="fa-solid fa-share"></i> '+updatedCount+' shares';
+      const shareButton=card.querySelector("[data-share-post] span");
+      if(shareButton)shareButton.textContent=String(updatedCount);
     }
     closeShare();
     showToast("Post shared to your profile.");
@@ -242,6 +258,79 @@ document.getElementById("shareSubmit").addEventListener("click",submitShare);
 document.getElementById("shareModal").addEventListener("click",event=>{
   if(event.target.id==="shareModal")closeShare();
 });
+
+async function reactToPost(postId){
+  const post=allVideos.find(item=>item.id===String(postId));
+  if(!post)return;
+  if(!token()){go("auth.html?mode=login");return}
+  if(post.reactionBusy)return;
+  post.reactionBusy=true;
+  const oldLoved=post.myReaction==="love";
+  post.myReaction=oldLoved?"":"love";
+  post.love=Math.max(0,post.love+(oldLoved?-1:1));
+  post.reactions=Math.max(0,post.reactions+(oldLoved?-1:1));
+  updatePostCounters(post);
+  try{
+    const data=await api("/posts/"+encodeURIComponent(post.id)+"/reaction",{method:"POST",body:JSON.stringify({reaction:"love"})});
+    if(data.reaction!==undefined)post.myReaction=data.reaction==="love"?"":String(data.reaction||"");
+    if(data.reaction_count!==undefined)post.reactions=count(data.reaction_count);
+    if(data.reaction_counts&&data.reaction_counts.love!==undefined)post.love=count(data.reaction_counts.love);
+    updatePostCounters(post);
+  }catch(error){
+    post.myReaction=oldLoved?"love":"";
+    post.love=Math.max(0,post.love+(oldLoved?1:-1));
+    post.reactions=Math.max(0,post.reactions+(oldLoved?1:-1));
+    updatePostCounters(post);
+    showToast(error.message);
+  }finally{post.reactionBusy=false}
+}
+function updatePostCounters(post){
+  const card=document.getElementById("video-"+CSS.escape(post.id));
+  if(!card)return;
+  const reaction=card.querySelector("[data-react-post] span");
+  const button=card.querySelector("[data-react-post]");
+  if(reaction)reaction.textContent=String(post.love);
+  if(button){button.classList.toggle("loved",post.myReaction==="love");button.setAttribute("aria-pressed",String(post.myReaction==="love"))}
+}
+async function openComments(postId){
+  if(!token()){go("auth.html?mode=login");return}
+  selectedCommentPost=allVideos.find(item=>item.id===String(postId));
+  if(!selectedCommentPost)return;
+  const modal=document.getElementById("commentModal");
+  const list=document.getElementById("commentList");
+  modal.classList.add("open");
+  list.innerHTML='<div class="state">Loading comments...</div>';
+  try{
+    const data=await api("/posts/"+encodeURIComponent(selectedCommentPost.id)+"/comments");
+    const comments=data.comments||[];
+    list.innerHTML=comments.map(item=>'<div class="comment-item"><strong>'+esc(item.display_name||item.username||"User")+'</strong>'+esc(item.content||"")+'</div>').join("")||'<div class="state">No comments yet.</div>';
+  }catch(error){list.innerHTML='<div class="state">'+esc(error.message)+'</div>'}
+}
+function closeComments(){
+  document.getElementById("commentModal").classList.remove("open");
+  selectedCommentPost=null;
+}
+document.getElementById("commentClose").addEventListener("click",closeComments);
+document.getElementById("commentModal").addEventListener("click",event=>{if(event.target.id==="commentModal")closeComments()});
+document.getElementById("commentForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!selectedCommentPost)return;
+  const input=document.getElementById("commentInput"),content=input.value.trim();
+  if(!content)return;
+  const button=event.submitter;if(button)button.disabled=true;
+  try{
+    await api("/posts/"+encodeURIComponent(selectedCommentPost.id)+"/comments",{method:"POST",body:JSON.stringify({content})});
+    input.value="";
+    selectedCommentPost.comments++;
+    const card=document.getElementById("video-"+CSS.escape(selectedCommentPost.id));
+    const label=card?.querySelector("[data-comment-post] span");
+    if(label)label.textContent=String(selectedCommentPost.comments);
+    await openComments(selectedCommentPost.id);
+    showToast("Comment added.");
+  }catch(error){showToast(error.message)}
+  finally{if(button)button.disabled=false}
+});
+
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape")closeShare();
 });
@@ -320,13 +409,12 @@ function render(){
         ${video.content?`<div class="content">${esc(video.content)}</div>`:""}
         ${media}
         <div class="stats">
-          <span><i class="fa-solid fa-heart"></i> ${video.likes} reactions</span>
-          <span><i class="fa-regular fa-eye"></i> ${video.views} views</span>
-          <span><i class="fa-regular fa-comment comments-icon"></i> ${video.comments} comments</span>
-          <span data-share-count><i class="fa-solid fa-share"></i> ${video.shares} shares</span>
+          <span><i class="fa-regular fa-eye"></i> <b>${video.views}</b></span>
         </div>
         <div class="card-actions">
-          <button class="share-button" type="button" data-share-post="${esc(video.id)}"><i class="fa-solid fa-share-nodes"></i> Share to profile</button>
+          <button class="action-button ${video.myReaction==="love"?"loved":""}" type="button" data-react-post="${esc(video.id)}" aria-label="Love" aria-pressed="${video.myReaction==="love"}"><i class="fa-solid fa-heart"></i> <span data-reaction-count>${video.reactions}</span></button>
+          <button class="action-button" type="button" data-comment-post="${esc(video.id)}" aria-label="Comment"><i class="fa-regular fa-comment"></i> <span>${video.comments}</span></button>
+          <button class="action-button" type="button" data-share-post="${esc(video.id)}" aria-label="Share"><i class="fa-solid fa-share"></i> <span>${video.shares}</span></button>
         </div>
       </article>`;
     const number=index+1;
@@ -336,6 +424,12 @@ function render(){
   root.innerHTML=html;
   root.querySelectorAll("[data-share-post]").forEach(button=>{
     button.addEventListener("click",()=>openShare(button.dataset.sharePost));
+  });
+  root.querySelectorAll("[data-react-post]").forEach(button=>{
+    button.addEventListener("click",()=>reactToPost(button.dataset.reactPost));
+  });
+  root.querySelectorAll("[data-comment-post]").forEach(button=>{
+    button.addEventListener("click",()=>openComments(button.dataset.commentPost));
   });
   initializeAdsterraBanners();
   setupVideoPlayback();
