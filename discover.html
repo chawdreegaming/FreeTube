@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,530 +7,273 @@
 <title>Bᴏʏs♡Gɪʀʟs — Discover</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{
-  --blue:#168cff;--pink:#ff248c;--purple:#862dff;--cyan:#37d7ff;
-  --bg:#101329;--panel:#191b35;--panel2:#24203f;--text:#fff;
-  --muted:#c8c9e3;--border:#ffffff20;
-  --gradient:linear-gradient(120deg,#168cff,#862dff 48%,#ff248c);
-}
+:root{--blue:#168cff;--pink:#ff248c;--purple:#862dff;--cyan:#37d7ff;--bg:#101329;--panel:#191b35;--panel2:#24203f;--text:#fff;--muted:#c8c9e3;--border:#ffffff20;--gradient:linear-gradient(120deg,#168cff,#862dff 48%,#ff248c)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{min-height:100%;background:var(--bg);scroll-behavior:smooth}
 body{min-height:100vh;color:var(--text);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 0% 0%,#173e81 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#741c65 0,transparent 38%),linear-gradient(145deg,#101329,#24152f 55%,#101c3b);background-attachment:fixed}
-button,input,textarea{font:inherit}
-button{cursor:pointer;color:inherit}
-[hidden]{display:none!important}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}[hidden]{display:none!important}
 .app{max-width:650px;margin:auto;min-height:100dvh;padding-bottom:68px;background:#101329b8;border-inline:1px solid #ffffff08}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;min-height:52px;padding:6px 10px;background:linear-gradient(110deg,#102c54ee,#3a1a48ee,#641d4bee);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;height:52px;min-height:52px;padding:6px 10px;background:linear-gradient(110deg,#102c54ee,#3a1a48ee,#641d4bee);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .brand{font-size:22px;font-weight:900;letter-spacing:-.7px;white-space:nowrap;text-align:center;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 #results{padding:0 0 10px}
-.card{background:linear-gradient(145deg,#191c35f5,#24203af5);margin-bottom:11px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;box-shadow:0 6px 22px #0002}
+.card{background:linear-gradient(145deg,#191c35f5,#24203af5);margin-bottom:11px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:visible;box-shadow:0 6px 22px #0002}
 .card-head{display:flex;align-items:center;gap:10px;padding:13px 14px}
 .avatar{width:48px;height:48px;flex-shrink:0;object-fit:cover;border-radius:50%;background:#22274b;border:2px solid var(--blue)}
-.user-info{flex:1;min-width:0}
-.username{font-weight:700;font-size:16px;overflow-wrap:anywhere;color:var(--text)}
+.user-info{flex:1;min-width:0}.username{font-weight:700;font-size:16px;overflow-wrap:anywhere;color:var(--text)}
 .profile-link{display:flex;align-items:center;flex-shrink:0;color:inherit;text-decoration:none}
 .profile-name{display:inline-block;overflow-wrap:anywhere;color:var(--text);text-decoration:none}
 .profile-link:active,.profile-name:active{opacity:.7}
 .time{font-size:13px;color:var(--muted);margin-top:5px}
+.post-menu-wrap{position:relative;flex-shrink:0}
+.post-menu-button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#d8d8eb;font-size:17px;display:grid;place-items:center}
+.post-menu-button:active{background:#ffffff18}
+.post-menu{position:absolute;right:0;top:40px;z-index:50;width:190px;padding:6px;background:#252744;border:1px solid #ffffff25;border-radius:12px;box-shadow:0 10px 30px #0008}
+.post-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 10px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:13px;font-weight:700}
+.post-menu button:active{background:#ffffff18}
+.post-menu .delete-option{color:#ff879b}.post-menu .report-option{color:#ffcc8b}
 .content{padding:0 14px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 .media{width:100%;background:#080914;display:flex;align-items:center;justify-content:center;position:relative}
 .media video{display:block;width:100%;max-height:75vh;object-fit:contain;background:#080914}
-.post-engagement{display:flex;align-items:center;justify-content:space-around;gap:3px;padding:8px 7px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.post-engagement .views-count,.post-engagement .action-button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 2px;border:0;border-radius:8px;background:transparent;color:#e7e4f5;font-size:14px;font-weight:700;white-space:nowrap}
+.post-engagement{display:flex;align-items:center;justify-content:space-between;gap:3px;padding:8px 10px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.engagement-actions{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0}
+.post-engagement .views-count,.post-engagement .action-button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#e7e4f5;font-size:14px;font-weight:700;white-space:nowrap}
+.post-engagement .views-count{margin-left:auto;flex-shrink:0}
 .post-engagement .views-count i{font-size:19px;color:var(--blue)}
 .post-engagement .action-button i{font-size:20px}
 .post-engagement .action-button:active{background:#ffffff12}
 .post-engagement .action-button.loved{color:#ff5b83}
 .post-engagement .action-button:disabled{opacity:.5;cursor:wait}
-.comment-modal{display:none;position:fixed;inset:0;z-index:110;background:#080a18c9;align-items:flex-end;justify-content:center;padding:10px}
-.comment-modal.open{display:flex}
-.comment-dialog{width:100%;max-width:460px;max-height:82dvh;overflow:auto;background:linear-gradient(145deg,#202343,#19172f);border:1px solid #ffffff25;border-radius:17px;padding:16px}
-.comment-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.comment-close{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12}
+.comment-modal,.share-modal,.report-modal{display:none;position:fixed;inset:0;z-index:110;background:#080a18d9;align-items:flex-end;justify-content:center;padding:10px}
+.comment-modal.open,.share-modal.open,.report-modal.open{display:flex}
+.comment-dialog,.share-dialog,.report-dialog{width:100%;max-width:460px;max-height:88dvh;overflow:auto;background:linear-gradient(145deg,#202343,#19172f);border:1px solid #ffffff25;border-radius:17px;padding:16px}
+.comment-head,.share-dialog-head,.report-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.comment-close,.share-close,.report-close{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12}
 .comment-list{max-height:48dvh;overflow:auto}
 .comment-item{padding:10px 2px;border-bottom:1px solid #ffffff18;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .comment-item strong{display:block;margin-bottom:3px}
 .comment-form{display:flex;gap:8px;margin-top:12px}
 .comment-input{flex:1;min-width:0;padding:11px;border:1px solid #ffffff25;border-radius:10px;background:#11142b;color:#fff;outline:none}
 .comment-send{padding:0 15px;border:0;border-radius:10px;background:var(--gradient);font-weight:700}
-@media(max-width:360px){.stats{gap:13px;padding:8px 10px;font-size:12px}.action-button{font-size:14px;gap:5px}.action-button i{font-size:18px}}
+.share-hint,.report-hint{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:10px}
+.share-caption,.report-details{display:block;width:100%;min-height:95px;resize:vertical;border:1px solid #ffffff25;border-radius:11px;background:#11142b;color:white;padding:12px;outline:none;font-size:14px;line-height:1.5}
+.share-dialog-actions,.report-actions{display:flex;gap:9px;margin-top:13px}
+.share-cancel,.share-submit,.report-cancel,.report-submit{flex:1;padding:12px;border-radius:10px;font-size:13px;font-weight:800}
+.share-cancel,.report-cancel{background:#ffffff0c;border:1px solid #ffffff20}
+.share-submit,.report-submit{background:var(--gradient);border:0;color:white}
+.share-submit:disabled,.report-submit:disabled{opacity:.5;cursor:wait}
+.report-dialog h2{font-size:18px}
+.report-select{width:100%;padding:13px 11px;margin:4px 0 11px;border:1px solid #ffffff25;border-radius:10px;background:#11142b;color:#fff;outline:none}
+.report-details{min-height:90px;resize:vertical}
 .native-ad-slot{display:none;width:100%;height:430px;min-height:430px;margin:10px 0 14px;padding:0;border:0;overflow:hidden;background:transparent;position:relative}
-.native-ad-slot.android-ad-enabled{display:block}
-.native-ad-label,.native-ad-placeholder{display:none!important}
+.native-ad-slot.android-ad-enabled{display:block}.native-ad-label,.native-ad-placeholder{display:none!important}
 .adsterra-banner-slot{display:flex;justify-content:center;align-items:center;width:100%;min-height:60px;margin:0 auto 14px;padding:5px 0;overflow:hidden;background:#10132980}
 .adsterra-banner-frame{display:block;width:320px;max-width:100%;height:50px;border:0;overflow:hidden;background:transparent}
 .state{text-align:center;padding:38px 18px;color:var(--muted);line-height:1.8;background:#191b3580;margin:0 10px 12px;border:1px solid var(--border);border-radius:16px}
-.state>i{font-size:25px;color:var(--cyan);margin-bottom:8px}
-.secondary{padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#168cff,#862dff,#ff248c);color:white;border:0;font-weight:700}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:650px;height:60px;display:flex;justify-content:space-around;align-items:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#121a35f5,#29172ff5,#351735f5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.state>i{font-size:25px;color:var(--cyan);margin-bottom:8px}.secondary{padding:10px 15px;border-radius:10px;background:var(--gradient);color:white;border:0;font-weight:700}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:650px;height:60px;display:flex;justify-content:space-around;align-items:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#121a35f5,#29172ff5,#351735f5);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
 .nav-item{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:0;color:#ffffffb8;font-size:11px;padding:2px 0}
-.nav-item i{font-size:21px}
-.nav-item.active{color:var(--pink)}
-.nav-item.active i{filter:drop-shadow(0 0 7px #ff248c77)}
+.nav-item i{font-size:21px}.nav-item.active{color:var(--pink)}.nav-item.active i{filter:drop-shadow(0 0 7px #ff248c77)}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:150;display:none;background:#202345f5;padding:12px 16px;border-radius:12px;border:1px solid var(--border);max-width:90%;font-size:13px;text-align:center;box-shadow:0 6px 22px #0004}
 .toast.show{display:block}
-
-/* Share caption modal */
-.share-modal{display:none;position:fixed;inset:0;z-index:100;background:#080a18c9;align-items:center;justify-content:center;padding:18px}
-.share-modal.open{display:flex}
-.share-dialog{width:100%;max-width:460px;background:linear-gradient(145deg,#202343,#19172f);border:1px solid #ffffff25;border-radius:17px;padding:17px;box-shadow:0 15px 50px #0009}
-.share-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
-.share-dialog-head h2{font-size:17px}
-.share-close{width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;font-size:17px}
-.share-hint{font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:10px}
-.share-caption{display:block;width:100%;min-height:105px;resize:vertical;border:1px solid #ffffff25;border-radius:11px;background:#11142b;color:white;padding:12px;outline:none;font-size:14px;line-height:1.5}
-.share-caption:focus{border-color:var(--purple)}
-.share-dialog-actions{display:flex;gap:9px;margin-top:13px}
-.share-cancel,.share-submit{flex:1;padding:12px;border-radius:10px;font-size:13px;font-weight:800}
-.share-cancel{background:#ffffff0c;border:1px solid #ffffff20}
-.share-submit{background:var(--gradient);border:0;color:white}
-.share-submit:disabled{opacity:.5;cursor:wait}
-@media(max-width:360px){.topbar{height:48px;min-height:48px;padding:5px 8px}.brand{font-size:20px}.nav-item{font-size:10px}.nav-item i{font-size:20px}}
+@media(max-width:360px){.topbar{height:48px;min-height:48px;padding:5px 8px}.brand{font-size:20px}.nav-item{font-size:10px}.nav-item i{font-size:20px}.post-engagement .action-button{padding:8px 7px;font-size:13px}.post-engagement .action-button i{font-size:18px}.post-engagement .views-count{padding:8px 7px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar"><div class="brand">Bᴏʏs♡Gɪʀʟs</div></header>
-  <main id="results">
-    <div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading videos...</div>
-  </main>
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-item" onclick="go('home.html')"><i class="fa-solid fa-house"></i><span>Home</span></button>
-    <button class="nav-item active" onclick="go('discover.html')" aria-current="page"><i class="fa-solid fa-compass"></i><span>Pulse</span></button>
-    <button class="nav-item" onclick="go('notifications.html')"><i class="fa-solid fa-bell"></i><span>Notifications</span></button>
-    <button class="nav-item" onclick="go('profile.html')"><i class="fa-regular fa-user"></i><span>Profile</span></button>
-  </nav>
+<header class="topbar"><div class="brand">Bᴏʏs♡Gɪʀʟs</div></header>
+<main id="results"><div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading videos...</div></main>
+<nav class="bottom-nav" aria-label="Main navigation">
+<button class="nav-item" onclick="go('home.html')"><i class="fa-solid fa-house"></i><span>Home</span></button>
+<button class="nav-item active" onclick="go('discover.html')" aria-current="page"><i class="fa-solid fa-compass"></i><span>Pulse</span></button>
+<button class="nav-item" onclick="go('notifications.html')"><i class="fa-solid fa-bell"></i><span>Notifications</span></button>
+<button class="nav-item" onclick="go('profile.html')"><i class="fa-regular fa-user"></i><span>Profile</span></button>
+</nav>
 </div>
-
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
-  <div class="share-dialog">
-    <div class="share-dialog-head">
-      <h2 id="shareTitle"><i class="fa-solid fa-share-nodes"></i> Share to your profile</h2>
-      <button class="share-close" id="shareClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <p class="share-hint">Add a caption if you want. The original post and its media will remain with the original author.</p>
-    <textarea class="share-caption" id="shareCaption" maxlength="2000" placeholder="Write something about this post..."></textarea>
-    <div class="share-dialog-actions">
-      <button class="share-cancel" id="shareCancel" type="button">Cancel</button>
-      <button class="share-submit" id="shareSubmit" type="button"><i class="fa-solid fa-share"></i> Share now</button>
-    </div>
-  </div>
-</div>
+<div class="share-dialog"><div class="share-dialog-head"><h2 id="shareTitle"><i class="fa-solid fa-share-nodes"></i> Share to your profile</h2><button class="share-close" id="shareClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<p class="share-hint">Add a caption if you want. The original post and its media will remain with the original author.</p>
+<textarea class="share-caption" id="shareCaption" maxlength="2000" placeholder="Write something about this post..."></textarea>
+<div class="share-dialog-actions"><button class="share-cancel" id="shareCancel" type="button">Cancel</button><button class="share-submit" id="shareSubmit" type="button"><i class="fa-solid fa-share"></i> Share now</button></div></div></div>
 
 <div class="comment-modal" id="commentModal" role="dialog" aria-modal="true" aria-labelledby="commentTitle">
-  <div class="comment-dialog">
-    <div class="comment-head">
-      <h2 id="commentTitle">Comments</h2>
-      <button class="comment-close" id="commentClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div class="comment-list" id="commentList"><div class="state">Loading comments...</div></div>
-    <form class="comment-form" id="commentForm">
-      <input class="comment-input" id="commentInput" maxlength="2000" placeholder="Write a comment..." required>
-      <button class="comment-send" type="submit">Send</button>
-    </form>
-  </div>
-</div>
+<div class="comment-dialog"><div class="comment-head"><h2 id="commentTitle">Comments</h2><button class="comment-close" id="commentClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="comment-list" id="commentList"><div class="state">Loading comments...</div></div>
+<form class="comment-form" id="commentForm"><input class="comment-input" id="commentInput" maxlength="2000" placeholder="Write a comment..." required><button class="comment-send" type="submit">Send</button></form></div></div>
+
+<div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+<div class="report-dialog"><div class="report-head"><h2 id="reportTitle">Report post</h2><button class="report-close" id="reportClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+<p class="report-hint">Choose the reason that best describes the problem. Your report will be sent to Admin and authorized Moderators for review.</p>
+<label for="reportReason" class="report-hint">Why are you reporting this post?</label>
+<select class="report-select" id="reportReason" required>
+<option value="">Select a reason</option>
+<option value="spam">Spam</option><option value="harassment">Bullying, harassment or abuse</option>
+<option value="hate_speech">Hate speech</option><option value="nudity">Nudity or sexual content</option>
+<option value="violence">Violent or disturbing content</option><option value="false_information">Scam, fraud or false information</option>
+<option value="impersonation">Impersonation</option><option value="copyright">Intellectual property</option><option value="other">Other</option>
+</select>
+<label for="reportDetails" class="report-hint">Additional details (optional)</label>
+<textarea class="report-details" id="reportDetails" maxlength="2000" placeholder="Tell us more about the problem..."></textarea>
+<div class="report-actions"><button class="report-cancel" id="reportCancel" type="button">Cancel</button><button class="report-submit" id="reportSubmit" type="button"><i class="fa-solid fa-flag"></i> Submit report</button></div>
+</div></div>
 
 <script>
 "use strict";
-
-const API_BASE="https://freetube-backend-a222.onrender.com/api";
-const TOKEN_KEY="freetube_access_token";
-const FALLBACK_AVATAR="https://placehold.co/120x120/173d76/ffffff?text=BG";
-
-let allVideos=[];
-let toastTimer=null;
-let videoObserver=null;
-let nativeAdRefreshTimer=null;
-let selectedSharePost=null;
-let selectedCommentPost=null;
-
+const API_BASE="https://freetube-backend-a222.onrender.com/api",TOKEN_KEY="freetube_access_token",FALLBACK_AVATAR="https://placehold.co/120x120/173d76/ffffff?text=BG";
+let allVideos=[],toastTimer=null,videoObserver=null,nativeAdRefreshTimer=null,selectedSharePost=null,selectedCommentPost=null,selectedReportPost=null,currentUserId="";
 function go(page){location.href=page}
 function token(){try{return localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem(TOKEN_KEY)||""}catch(_){return""}}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function count(value){const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):0}
-function showToast(message){
-  const el=document.getElementById("toast");
-  el.textContent=String(message||"Something went wrong.");
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),2800);
-}
-
+function showToast(message){const el=document.getElementById("toast");el.textContent=String(message||"Something went wrong.");el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2800)}
 async function api(path,options={}){
-  const headers={...(options.headers||{})};
-  const accessToken=token();
-  if(accessToken)headers.Authorization="Bearer "+accessToken;
-  if(options.body!==undefined&&!(options.body instanceof FormData))headers["Content-Type"]="application/json";
-
-  // Prevent an endless Loading screen if the server does not respond.
-  const controller=new AbortController();
-  const timeoutMs=18000;
-  const timeoutId=setTimeout(()=>controller.abort(),timeoutMs);
-  let response;
-  try{
-    response=await fetch(API_BASE+path,{...options,headers,cache:"no-store",signal:controller.signal});
-  }catch(error){
-    if(error&&error.name==="AbortError"){
-      throw new Error("সার্ভার থেকে ১৮ সেকেন্ডেও উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।");
-    }
-    throw new Error("Backend-এ সংযোগ করা যাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।");
-  }finally{
-    clearTimeout(timeoutId);
-  }
-
-  const raw=await response.text();
-  let data={};
-  try{data=raw?JSON.parse(raw):{}}catch(_){data={message:raw}}
-  if(response.status===401){
-    try{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(TOKEN_KEY)}catch(_){}
-    go("auth.html?mode=login");
-    throw new Error("সেশন শেষ হয়েছে। আবার লগইন করুন।");
-  }
-  if(!response.ok)throw new Error(data.message||data.error||("API error "+response.status));
-  return data;
+ const headers={...(options.headers||{})},accessToken=token();if(accessToken)headers.Authorization="Bearer "+accessToken;
+ if(options.body!==undefined&&!(options.body instanceof FormData))headers["Content-Type"]="application/json";
+ const controller=new AbortController(),timeoutId=setTimeout(()=>controller.abort(),18000);let response;
+ try{response=await fetch(API_BASE+path,{...options,headers,cache:"no-store",signal:controller.signal})}
+ catch(error){if(error?.name==="AbortError")throw new Error("সার্ভার থেকে ১৮ সেকেন্ডেও উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।");throw new Error("Backend-এ সংযোগ করা যাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।")}
+ finally{clearTimeout(timeoutId)}
+ const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(_){data={message:raw}}
+ if(response.status===401){try{localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(TOKEN_KEY)}catch(_){}go("auth.html?mode=login");throw new Error("সেশন শেষ হয়েছে। আবার লগইন করুন।")}
+ if(!response.ok)throw new Error(data.message||data.error||("API error "+response.status));return data;
 }
-
+async function loadCurrentUserId(){
+ if(!token())return;
+ try{const data=await api("/auth/me"),user=data.user||data.profile||data.data?.user||data.data?.profile||data.data||data;currentUserId=String(user.id??user.user_id??user.userId??"")}
+ catch(error){console.warn("Could not load current user",error.message)}
+}
 function normalize(post){
-  const src=post.media_url||post.mediaUrl||post.src||"";
-  let type=String(post.media_type||post.type||"").toLowerCase();
-  const author=post.author||post.user||{};
-  if(["photo","png","jpg","jpeg","webp","gif"].includes(type))type="image";
-  if(["mp4","webm","quicktime","mov"].includes(type))type="video";
-  if(!type&&src)type=/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(src)?"video":"image";
-  return{
-    id:String(post.id??post.post_id??""),
-    userId:String(post.user_id??post.author_id??post.owner_id??post.userId??author.id??""),
-    profileUsername:String(post.username||post.author_username||post.profile_username||author.username||"").replace(/^@/,""),
-    username:post.display_name||post.full_name||post.username||post.author_name||author.display_name||author.username||"Boys vs Girls User",
-    avatar:post.avatar_url||post.avatar||post.profile_picture||author.avatar_url||FALLBACK_AVATAR,
-    content:post.content||post.text||"",
-    src,type,
-    reactions:count(post.reaction_count??post.reactions_count??post.like_count??post.likes_count??post.likes),
-    love:count(post.reaction_counts?.love??post.love_count??post.like_count??post.likes_count??post.likes),
-    myReaction:String(post.my_reaction||post.reaction||""),
-    comments:count(post.comment_count??post.comments_count??post.comments),
-    views:count(post.view_count??post.views_count??post.views),
-    shares:count(post.share_count??post.shares_count??post.shares),
-    created:post.created_at||post.createdAt||post.time||""
-  };
+ const src=post.media_url||post.mediaUrl||post.src||"";let type=String(post.media_type||post.type||"").toLowerCase();const author=post.author||post.user||{};
+ if(["photo","png","jpg","jpeg","webp","gif"].includes(type))type="image";if(["mp4","webm","quicktime","mov"].includes(type))type="video";if(!type&&src)type=/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(src)?"video":"image";
+ return{id:String(post.id??post.post_id??""),userId:String(post.user_id??post.author_id??post.owner_id??post.userId??author.id??""),profileUsername:String(post.username||post.author_username||post.profile_username||author.username||"").replace(/^@/,""),username:post.display_name||post.full_name||post.username||post.author_name||author.display_name||author.username||"Boys vs Girls User",avatar:post.avatar_url||post.avatar||post.profile_picture||author.avatar_url||FALLBACK_AVATAR,content:post.content||post.text||"",src,type,reactions:count(post.reaction_count??post.reactions_count??post.like_count??post.likes_count??post.likes),love:count(post.reaction_counts?.love??post.love_count??post.like_count??post.likes_count??post.likes),myReaction:String(post.my_reaction||post.reaction||""),comments:count(post.comment_count??post.comments_count??post.comments),views:count(post.view_count??post.views_count??post.views),shares:count(post.share_count??post.shares_count??post.shares),created:post.created_at||post.createdAt||post.time||"",reactionBusy:false,menuOpen:false};
 }
+function timeAgo(value){if(!value)return"Recently";const date=new Date(value);if(Number.isNaN(date.getTime()))return String(value);const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));if(minutes<1)return"Just now";if(minutes<60)return minutes+"m ago";const hours=Math.floor(minutes/60);if(hours<24)return hours+"h ago";const days=Math.floor(hours/24);if(days<7)return days+"d ago";const weeks=Math.floor(days/7);if(weeks<5)return weeks+"w ago";const months=Math.floor(days/30);if(months<12)return months+"mo ago";return Math.floor(days/365)+"y ago"}
+function isOwnPost(post){return Boolean(currentUserId)&&String(post.userId)===String(currentUserId)}
+function closePostMenus(){document.querySelectorAll(".post-menu").forEach(menu=>menu.hidden=true)}
+function togglePostMenu(postId){const menu=document.getElementById("post-menu-"+CSS.escape(String(postId)));if(!menu)return;const wasHidden=menu.hidden;closePostMenus();menu.hidden=!wasHidden}
+document.addEventListener("click",event=>{if(!event.target.closest(".post-menu-wrap"))closePostMenus()});
 
-function timeAgo(value){
-  if(!value)return"Recently";
-  const date=new Date(value);
-  if(Number.isNaN(date.getTime()))return String(value);
-  const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));
-  if(minutes<1)return"Just now";
-  if(minutes<60)return minutes+"m ago";
-  const hours=Math.floor(minutes/60);
-  if(hours<24)return hours+"h ago";
-  const days=Math.floor(hours/24);
-  if(days<7)return days+"d ago";
-  const weeks=Math.floor(days/7);
-  if(weeks<5)return weeks+"w ago";
-  const months=Math.floor(days/30);
-  if(months<12)return months+"mo ago";
-  return Math.floor(days/365)+"y ago";
-}
-
-/* Share modal */
-function openShare(postId){
-  const post=allVideos.find(item=>item.id===String(postId));
-  if(!post)return showToast("This post is no longer available.");
-  if(!token()){go("auth.html?mode=login");return}
-  selectedSharePost=post;
-  document.getElementById("shareCaption").value="";
-  document.getElementById("shareModal").classList.add("open");
-  setTimeout(()=>document.getElementById("shareCaption").focus(),80);
-}
-function closeShare(){
-  document.getElementById("shareModal").classList.remove("open");
-  selectedSharePost=null;
-}
+function openShare(postId){const post=allVideos.find(item=>item.id===String(postId));if(!post)return showToast("This post is no longer available.");if(!token()){go("auth.html?mode=login");return}selectedSharePost=post;document.getElementById("shareCaption").value="";document.getElementById("shareModal").classList.add("open");setTimeout(()=>document.getElementById("shareCaption").focus(),80)}
+function closeShare(){document.getElementById("shareModal").classList.remove("open");selectedSharePost=null}
 async function submitShare(){
-  if(!selectedSharePost)return;
-  const button=document.getElementById("shareSubmit");
-  const caption=document.getElementById("shareCaption").value.trim();
-  if(caption.length>2000)return showToast("Caption is too long.");
-  button.disabled=true;
-  button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sharing...';
-  try{
-    const result=await api("/posts/"+encodeURIComponent(selectedSharePost.id)+"/share",{
-      method:"POST",
-      body:JSON.stringify({caption})
-    });
-    const updatedCount=count(result.share_count??result.shareCount??(selectedSharePost.shares+1));
-    selectedSharePost.shares=updatedCount;
-    const card=document.getElementById("video-"+CSS.escape(selectedSharePost.id));
-    if(card){
-      const shareButton=card.querySelector("[data-share-post] span");
-      if(shareButton)shareButton.textContent=String(updatedCount);
-    }
-    closeShare();
-    showToast("Post shared to your profile.");
-  }catch(error){
-    showToast("Share failed: "+error.message);
-  }finally{
-    button.disabled=false;
-    button.innerHTML='<i class="fa-solid fa-share"></i> Share now';
-  }
+ if(!selectedSharePost)return;const button=document.getElementById("shareSubmit"),caption=document.getElementById("shareCaption").value.trim();if(caption.length>2000)return showToast("Caption is too long.");
+ button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Sharing...';
+ try{const result=await api("/posts/"+encodeURIComponent(selectedSharePost.id)+"/share",{method:"POST",body:JSON.stringify({caption})});const updatedCount=count(result.share_count??result.shareCount??(selectedSharePost.shares+1));selectedSharePost.shares=updatedCount;const card=document.getElementById("video-"+CSS.escape(selectedSharePost.id));const label=card?.querySelector("[data-share-post] span");if(label)label.textContent=String(updatedCount);closeShare();showToast("Post shared to your profile.")}
+ catch(error){showToast("Share failed: "+error.message)}finally{button.disabled=false;button.innerHTML='<i class="fa-solid fa-share"></i> Share now'}
 }
-document.getElementById("shareClose").addEventListener("click",closeShare);
-document.getElementById("shareCancel").addEventListener("click",closeShare);
-document.getElementById("shareSubmit").addEventListener("click",submitShare);
-document.getElementById("shareModal").addEventListener("click",event=>{
-  if(event.target.id==="shareModal")closeShare();
-});
+document.getElementById("shareClose").addEventListener("click",closeShare);document.getElementById("shareCancel").addEventListener("click",closeShare);document.getElementById("shareSubmit").addEventListener("click",submitShare);document.getElementById("shareModal").addEventListener("click",e=>{if(e.target.id==="shareModal")closeShare()});
 
 async function reactToPost(postId){
-  const post=allVideos.find(item=>item.id===String(postId));
-  if(!post)return;
-  if(!token()){go("auth.html?mode=login");return}
-  if(post.reactionBusy)return;
-
-  post.reactionBusy=true;
-  const oldReaction=post.myReaction;
-  const oldLove=post.love;
-  const oldTotal=post.reactions;
-  const wasLoved=oldReaction==="love";
-
-  post.myReaction=wasLoved?"":"love";
-  post.love=Math.max(0,oldLove+(wasLoved?-1:1));
-  post.reactions=Math.max(0,oldTotal+(wasLoved?-1:1));
-  updatePostCounters(post);
-
-  try{
-    const data=await api("/posts/"+encodeURIComponent(post.id)+"/reaction",{
-      method:"POST",body:JSON.stringify({reaction:"love"})
-    });
-    if(data.reaction!==undefined)post.myReaction=data.reaction==="love"?"":String(data.reaction||"");
-    if(data.reaction_count!==undefined)post.reactions=count(data.reaction_count);
-    if(data.reaction_counts&&data.reaction_counts.love!==undefined)post.love=count(data.reaction_counts.love);
-    updatePostCounters(post);
-  }catch(error){
-    post.myReaction=oldReaction;
-    post.love=oldLove;
-    post.reactions=oldTotal;
-    updatePostCounters(post);
-    showToast(error.message);
-  }finally{post.reactionBusy=false}
+ const post=allVideos.find(item=>item.id===String(postId));if(!post)return;if(!token()){go("auth.html?mode=login");return}if(post.reactionBusy)return;
+ post.reactionBusy=true;const old={reaction:post.myReaction,love:post.love,total:post.reactions},wasLoved=post.myReaction==="love";
+ post.myReaction=wasLoved?"":"love";post.love=Math.max(0,old.love+(wasLoved?-1:1));post.reactions=Math.max(0,old.total+(wasLoved?-1:1));updatePostCounters(post);
+ try{const data=await api("/posts/"+encodeURIComponent(post.id)+"/reaction",{method:"POST",body:JSON.stringify({reaction:"love"})});if(data.reaction!==undefined)post.myReaction=data.reaction==="love"?"":String(data.reaction||"");if(data.reaction_count!==undefined)post.reactions=count(data.reaction_count);if(data.reaction_counts?.love!==undefined)post.love=count(data.reaction_counts.love);updatePostCounters(post)}
+ catch(error){post.myReaction=old.reaction;post.love=old.love;post.reactions=old.total;updatePostCounters(post);showToast(error.message)}finally{post.reactionBusy=false}
 }
-function updatePostCounters(post){
-  const card=document.getElementById("video-"+CSS.escape(post.id));
-  if(!card)return;
-  const loveButton=card.querySelector("[data-react-post]");
-  const loveCount=loveButton?.querySelector("span");
-  if(loveCount)loveCount.textContent=String(post.love);
-  if(loveButton){
-    loveButton.classList.toggle("loved",post.myReaction==="love");
-    loveButton.setAttribute("aria-pressed",String(post.myReaction==="love"));
-  }
-}
+function updatePostCounters(post){const card=document.getElementById("video-"+CSS.escape(post.id));if(!card)return;const button=card.querySelector("[data-react-post]"),label=button?.querySelector("span");if(label)label.textContent=String(post.love);if(button){button.classList.toggle("loved",post.myReaction==="love");button.setAttribute("aria-pressed",String(post.myReaction==="love"))}}
+
 async function openComments(postId){
-  if(!token()){go("auth.html?mode=login");return}
-  selectedCommentPost=allVideos.find(item=>item.id===String(postId));
-  if(!selectedCommentPost)return;
-  const modal=document.getElementById("commentModal");
-  const list=document.getElementById("commentList");
-  modal.classList.add("open");
-  list.innerHTML='<div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading comments...</div>';
-  try{
-    const data=await api("/posts/"+encodeURIComponent(selectedCommentPost.id)+"/comments");
-    const comments=Array.isArray(data.comments)?data.comments:[];
-    list.innerHTML=comments.map(item=>'<div class="comment-item"><strong>'+esc(item.display_name||item.username||"User")+'</strong>'+esc(item.content||"")+'</div>').join("")||'<div class="state">No comments yet.</div>';
-  }catch(error){
-    list.innerHTML='<div class="state">'+esc(error.message)+'</div>';
-  }
+ if(!token()){go("auth.html?mode=login");return}selectedCommentPost=allVideos.find(item=>item.id===String(postId));if(!selectedCommentPost)return;
+ const modal=document.getElementById("commentModal"),list=document.getElementById("commentList");modal.classList.add("open");list.innerHTML='<div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading comments...</div>';
+ try{const data=await api("/posts/"+encodeURIComponent(selectedCommentPost.id)+"/comments"),comments=Array.isArray(data.comments)?data.comments:[];list.innerHTML=comments.map(item=>'<div class="comment-item"><strong>'+esc(item.display_name||item.username||"User")+'</strong>'+esc(item.content||"")+'</div>').join("")||'<div class="state">No comments yet.</div>'}
+ catch(error){list.innerHTML='<div class="state">'+esc(error.message)+'</div>'}
 }
-function closeComments(){
-  document.getElementById("commentModal").classList.remove("open");
-  selectedCommentPost=null;
-}
-document.getElementById("commentClose").addEventListener("click",closeComments);
-document.getElementById("commentModal").addEventListener("click",event=>{
-  if(event.target.id==="commentModal")closeComments();
-});
+function closeComments(){document.getElementById("commentModal").classList.remove("open");selectedCommentPost=null}
+document.getElementById("commentClose").addEventListener("click",closeComments);document.getElementById("commentModal").addEventListener("click",e=>{if(e.target.id==="commentModal")closeComments()});
 document.getElementById("commentForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(!selectedCommentPost)return;
-  const input=document.getElementById("commentInput");
-  const content=input.value.trim();
-  if(!content)return;
-  const button=event.submitter;
-  if(button)button.disabled=true;
-  try{
-    await api("/posts/"+encodeURIComponent(selectedCommentPost.id)+"/comments",{
-      method:"POST",body:JSON.stringify({content})
-    });
-    input.value="";
-    selectedCommentPost.comments++;
-    const card=document.getElementById("video-"+CSS.escape(selectedCommentPost.id));
-    const countLabel=card?.querySelector("[data-comment-post] span");
-    if(countLabel)countLabel.textContent=String(selectedCommentPost.comments);
-    await openComments(selectedCommentPost.id);
-    showToast("Comment added.");
-  }catch(error){
-    showToast(error.message);
-  }finally{
-    if(button)button.disabled=false;
-  }
+ event.preventDefault();if(!selectedCommentPost)return;const input=document.getElementById("commentInput"),content=input.value.trim();if(!content)return;const postId=selectedCommentPost.id,button=event.submitter;if(button)button.disabled=true;
+ try{await api("/posts/"+encodeURIComponent(postId)+"/comments",{method:"POST",body:JSON.stringify({content})});input.value="";const post=allVideos.find(p=>p.id===postId);if(post)post.comments++;const card=document.getElementById("video-"+CSS.escape(postId)),label=card?.querySelector("[data-comment-post] span");if(label&&post)label.textContent=String(post.comments);await openComments(postId);showToast("Comment added.")}
+ catch(error){showToast(error.message)}finally{if(button)button.disabled=false}
 });
 
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){closeShare();closeComments();}
-});
+/* Report flow uses the backend's accepted categories and submits report details. */
+function openReport(postId){const post=allVideos.find(item=>item.id===String(postId));if(!post)return;if(!token()){go("auth.html?mode=login");return}if(isOwnPost(post))return showToast("You cannot report your own post.");selectedReportPost=post;document.getElementById("reportReason").value="";document.getElementById("reportDetails").value="";document.getElementById("reportModal").classList.add("open")}
+function closeReport(){document.getElementById("reportModal").classList.remove("open");selectedReportPost=null}
+async function submitReport(){
+ if(!selectedReportPost)return;const category=document.getElementById("reportReason").value,details=document.getElementById("reportDetails").value.trim(),button=document.getElementById("reportSubmit");
+ if(!category)return showToast("Please select a report reason.");
+ button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+ try{
+  const result=await api("/posts/"+encodeURIComponent(selectedReportPost.id)+"/report",{method:"POST",body:JSON.stringify({category,reason:category,details})});
+  closeReport();showToast(result.message||"Report submitted to Admin and Moderators.");
+ }catch(error){showToast(error.message)}
+ finally{button.disabled=false;button.innerHTML='<i class="fa-solid fa-flag"></i> Submit report'}
+}
+document.getElementById("reportClose").addEventListener("click",closeReport);document.getElementById("reportCancel").addEventListener("click",closeReport);document.getElementById("reportSubmit").addEventListener("click",submitReport);document.getElementById("reportModal").addEventListener("click",e=>{if(e.target.id==="reportModal")closeReport()});
 
-/* Keep the existing Android Native Ads bridge. */
+async function deletePost(postId){
+ const post=allVideos.find(item=>item.id===String(postId));if(!post)return;if(!isOwnPost(post))return showToast("You can only delete your own posts.");
+ if(!confirm("Delete this post permanently? This action cannot be undone."))return;
+ try{await api("/posts/"+encodeURIComponent(post.id),{method:"DELETE"});allVideos=allVideos.filter(item=>item.id!==post.id);render();showToast("Your post has been deleted.")}
+ catch(error){showToast("Delete failed: "+error.message)}
+}
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){closeShare();closeComments();closeReport();closePostMenus()}});
+
 function nativeAdsAvailable(){return!!(window.FreeTubeAds&&typeof window.FreeTubeAds.updateSlot==="function")}
 function setupNativeAdSlots(){
-  const slots=[...document.querySelectorAll(".native-ad-slot")];
-  if(!nativeAdsAvailable()){
-    slots.forEach(slot=>{slot.classList.remove("android-ad-enabled");slot.hidden=true});
-    return;
-  }
-  slots.forEach(slot=>{slot.hidden=false;slot.classList.add("android-ad-enabled")});
-  window.updateNativeAdSlots=function(){
-    if(!nativeAdsAvailable())return;
-    document.querySelectorAll(".native-ad-slot").forEach(slot=>{
-      const rect=slot.getBoundingClientRect();
-      const visible=rect.bottom>0&&rect.top<window.innerHeight&&rect.right>0&&rect.left<window.innerWidth;
-      window.FreeTubeAds.updateSlot(slot.id,rect.left,rect.top,rect.width,rect.height,visible);
-    });
-  };
-  window.updateNativeAdSlots();
-  requestAnimationFrame(()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()});
-  clearTimeout(nativeAdRefreshTimer);
-  nativeAdRefreshTimer=setTimeout(()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()},350);
+ const slots=[...document.querySelectorAll(".native-ad-slot")];if(!nativeAdsAvailable()){slots.forEach(slot=>{slot.classList.remove("android-ad-enabled");slot.hidden=true});return}
+ slots.forEach(slot=>{slot.hidden=false;slot.classList.add("android-ad-enabled")});
+ window.updateNativeAdSlots=function(){if(!nativeAdsAvailable())return;document.querySelectorAll(".native-ad-slot").forEach(slot=>{const rect=slot.getBoundingClientRect(),visible=rect.bottom>0&&rect.top<window.innerHeight&&rect.right>0&&rect.left<window.innerWidth;window.FreeTubeAds.updateSlot(slot.id,rect.left,rect.top,rect.width,rect.height,visible)})};
+ window.updateNativeAdSlots();requestAnimationFrame(()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()});clearTimeout(nativeAdRefreshTimer);nativeAdRefreshTimer=setTimeout(()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()},350)
 }
-function makeAdSlot(index){
-  return`<section class="native-ad-slot" id="native-ad-slot-${index}" aria-label="Sponsored content" hidden><div class="native-ad-label">ADVERTISEMENT</div><div class="native-ad-placeholder"><span>Advertisement</span></div></section>`;
-}
-function makeAdsterraSlot(index){
-  return`<section class="adsterra-banner-slot" aria-label="Advertisement"><iframe class="adsterra-banner-frame" title="Advertisement" width="320" height="50" loading="lazy" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" data-adsterra-slot="${index}"></iframe></section>`;
-}
-function initializeAdsterraBanners(){
-  document.querySelectorAll("iframe[data-adsterra-slot]").forEach(frame=>{
-    if(frame.dataset.loaded==="true")return;
-    frame.dataset.loaded="true";
-    frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:320px;height:50px;overflow:hidden;background:transparent"><script>atOptions = { 'key' : 'ab837cf0ea9c26ae43b7bc4e05a0b5de', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };<\/script><script src="https://bicea.org/22/ab837cf0ea9c26ae43b7bc4e05a0b5de"><\/script></body></html>`;
-  });
-}
-
-function getProfileUrl(video){
-  const params=new URLSearchParams();
-  if(video.userId)params.set("userId",video.userId);
-  if(video.profileUsername)params.set("username",video.profileUsername);
-  if(!video.userId&&!video.profileUsername)return"";
-  return"profile.html?"+params.toString();
-}
+function makeAdSlot(index){return`<section class="native-ad-slot" id="native-ad-slot-${index}" aria-label="Sponsored content" hidden><div class="native-ad-label">ADVERTISEMENT</div><div class="native-ad-placeholder"><span>Advertisement</span></div></section>`}
+function makeAdsterraSlot(index){return`<section class="adsterra-banner-slot" aria-label="Advertisement"><iframe class="adsterra-banner-frame" title="Advertisement" width="320" height="50" loading="lazy" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" data-adsterra-slot="${index}"></iframe></section>`}
+function initializeAdsterraBanners(){document.querySelectorAll("iframe[data-adsterra-slot]").forEach(frame=>{if(frame.dataset.loaded==="true")return;frame.dataset.loaded="true";frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:320px;height:50px;overflow:hidden;background:transparent"><script>atOptions = { 'key' : 'ab837cf0ea9c26ae43b7bc4e05a0b5de', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };<\/script><script src="https://bicea.org/22/ab837cf0ea9c26ae43b7bc4e05a0b5de"><\/script></body></html>`})}
+function getProfileUrl(video){const params=new URLSearchParams();if(video.userId)params.set("userId",video.userId);if(video.profileUsername)params.set("username",video.profileUsername);return video.userId||video.profileUsername?"profile.html?"+params.toString():""}
 
 function render(){
-  const root=document.getElementById("results");
-  if(videoObserver){videoObserver.disconnect();videoObserver=null}
-  if(nativeAdsAvailable()){
-    document.querySelectorAll(".native-ad-slot").forEach(slot=>{
-      try{window.FreeTubeAds.updateSlot(slot.id,0,0,0,0,false)}catch(_){}
-    });
-  }
-  if(!allVideos.length){
-    root.innerHTML=`<div class="state"><i class="fa-solid fa-video-slash"></i><br>No videos found.<br>Check back later for new videos.</div>`;
-    return;
-  }
-  let html="";
-  allVideos.forEach((video,index)=>{
-    const profile=getProfileUrl(video);
-    const avatar=profile?`
-      <a class="profile-link" href="${esc(profile)}" aria-label="Open ${esc(video.username)} profile">
-        <img class="avatar" src="${esc(video.avatar)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}'">
-      </a>`:`
-      <img class="avatar" src="${esc(video.avatar)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}'">`;
-    const name=profile?`<a class="username profile-name" href="${esc(profile)}">${esc(video.username)}</a>`:`<div class="username">${esc(video.username)}</div>`;
-    const media=video.src&&video.type==="video"?`
-      <div class="media"><video class="feed-video" controls playsinline webkit-playsinline muted autoplay loop preload="metadata" src="${esc(video.src)}" aria-label="Video by ${esc(video.username)}"></video></div>`:`
-      <div class="state"><i class="fa-solid fa-video-slash"></i><br>This video is not available.</div>`;
-    html+=`
-      <article class="card" id="video-${esc(video.id)}">
-        <header class="card-head">${avatar}<div class="user-info">${name}<div class="time">${esc(timeAgo(video.created))} · <i class="fa-solid fa-earth-americas"></i></div></div></header>
-        ${video.content?`<div class="content">${esc(video.content)}</div>`:""}
-        ${media}
-        <div class="post-engagement">
-          <span class="views-count" aria-label="Views"><i class="fa-regular fa-eye"></i><b>${video.views}</b></span>
-          <button class="action-button ${video.myReaction==="love"?"loved":""}" type="button" data-react-post="${esc(video.id)}" aria-label="Love" aria-pressed="${video.myReaction==="love"}"><i class="fa-solid fa-heart"></i><span>${video.love}</span></button>
-          <button class="action-button" type="button" data-comment-post="${esc(video.id)}" aria-label="Comment"><i class="fa-regular fa-comment"></i><span>${video.comments}</span></button>
-          <button class="action-button" type="button" data-share-post="${esc(video.id)}" aria-label="Share"><i class="fa-solid fa-share"></i><span>${video.shares}</span></button>
-        </div>
-      </article>`;
-    const number=index+1;
-    html+=makeAdsterraSlot(number);
-    if(number%2===0&&number<allVideos.length)html+=makeAdSlot(number/2);
-  });
-  root.innerHTML=html;
-  root.querySelectorAll("[data-share-post]").forEach(button=>{
-    button.addEventListener("click",()=>openShare(button.dataset.sharePost));
-  });
-  root.querySelectorAll("[data-react-post]").forEach(button=>{
-    button.addEventListener("click",()=>reactToPost(button.dataset.reactPost));
-  });
-  root.querySelectorAll("[data-comment-post]").forEach(button=>{
-    button.addEventListener("click",()=>openComments(button.dataset.commentPost));
-  });
-  initializeAdsterraBanners();
-  setupVideoPlayback();
-  setupNativeAdSlots();
+ const root=document.getElementById("results");if(videoObserver){videoObserver.disconnect();videoObserver=null}
+ if(nativeAdsAvailable())document.querySelectorAll(".native-ad-slot").forEach(slot=>{try{window.FreeTubeAds.updateSlot(slot.id,0,0,0,0,false)}catch(_){}});
+ if(!allVideos.length){root.innerHTML='<div class="state"><i class="fa-solid fa-video-slash"></i><br>No videos found.<br>Check back later for new videos.</div>';return}
+ let html="";
+ allVideos.forEach((video,index)=>{
+  const profile=getProfileUrl(video),own=isOwnPost(video);
+  const avatar=profile?`<a class="profile-link" href="${esc(profile)}" aria-label="Open ${esc(video.username)} profile"><img class="avatar" src="${esc(video.avatar)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}'"></a>`:`<img class="avatar" src="${esc(video.avatar)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_AVATAR}'">`;
+  const name=profile?`<a class="username profile-name" href="${esc(profile)}">${esc(video.username)}</a>`:`<div class="username">${esc(video.username)}</div>`;
+  const media=video.src&&video.type==="video"?`<div class="media"><video class="feed-video" controls playsinline webkit-playsinline muted autoplay loop preload="metadata" src="${esc(video.src)}" aria-label="Video by ${esc(video.username)}"></video></div>`:'<div class="state"><i class="fa-solid fa-video-slash"></i><br>This video is not available.</div>';
+  const menuAction=own?`<button class="delete-option" type="button" data-delete-post="${esc(video.id)}"><i class="fa-solid fa-trash"></i> Delete post</button>`:`<button class="report-option" type="button" data-report-post="${esc(video.id)}"><i class="fa-solid fa-flag"></i> Report post</button>`;
+  html+=`<article class="card" id="video-${esc(video.id)}">
+   <header class="card-head">${avatar}<div class="user-info">${name}<div class="time">${esc(timeAgo(video.created))} · <i class="fa-solid fa-earth-americas"></i></div></div>
+    <div class="post-menu-wrap"><button class="post-menu-button" type="button" data-menu-post="${esc(video.id)}" aria-label="Post options" aria-expanded="false"><i class="fa-solid fa-ellipsis"></i></button><div class="post-menu" id="post-menu-${esc(video.id)}" hidden>${menuAction}</div></div>
+   </header>
+   ${video.content?`<div class="content">${esc(video.content)}</div>`:""}${media}
+   <div class="post-engagement">
+    <div class="engagement-actions">
+     <button class="action-button ${video.myReaction==="love"?"loved":""}" type="button" data-react-post="${esc(video.id)}" aria-label="Love" aria-pressed="${video.myReaction==="love"}"><i class="fa-solid fa-heart"></i><span>${video.love}</span></button>
+     <button class="action-button" type="button" data-comment-post="${esc(video.id)}" aria-label="Comment"><i class="fa-regular fa-comment"></i><span>${video.comments}</span></button>
+     <button class="action-button" type="button" data-share-post="${esc(video.id)}" aria-label="Share"><i class="fa-solid fa-share"></i><span>${video.shares}</span></button>
+    </div>
+    <span class="views-count" aria-label="Views"><i class="fa-regular fa-eye"></i><b>${video.views}</b></span>
+   </div></article>`;
+  const number=index+1;html+=makeAdsterraSlot(number);if(number%2===0&&number<allVideos.length)html+=makeAdSlot(number/2);
+ });
+ root.innerHTML=html;
+ root.querySelectorAll("[data-menu-post]").forEach(b=>b.addEventListener("click",()=>togglePostMenu(b.dataset.menuPost)));
+ root.querySelectorAll("[data-delete-post]").forEach(b=>b.addEventListener("click",()=>deletePost(b.dataset.deletePost)));
+ root.querySelectorAll("[data-report-post]").forEach(b=>b.addEventListener("click",()=>openReport(b.dataset.reportPost)));
+ root.querySelectorAll("[data-share-post]").forEach(b=>b.addEventListener("click",()=>openShare(b.dataset.sharePost)));
+ root.querySelectorAll("[data-react-post]").forEach(b=>b.addEventListener("click",()=>reactToPost(b.dataset.reactPost)));
+ root.querySelectorAll("[data-comment-post]").forEach(b=>b.addEventListener("click",()=>openComments(b.dataset.commentPost)));
+ initializeAdsterraBanners();setupVideoPlayback();setupNativeAdSlots();
 }
-
 function setupVideoPlayback(){
-  if(videoObserver){videoObserver.disconnect();videoObserver=null}
-  const feedVideos=[...document.querySelectorAll(".feed-video")];
-  feedVideos.forEach(video=>{video.muted=true;video.playsInline=true;video.loop=true});
-  if(!("IntersectionObserver"in window)){
-    feedVideos.forEach(video=>{const promise=video.play();if(promise&&promise.catch)promise.catch(()=>{})});
-    return;
-  }
-  videoObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      const video=entry.target;
-      if(entry.isIntersecting&&entry.intersectionRatio>=0.55){
-        feedVideos.forEach(other=>{if(other!==video)other.pause()});
-        const promise=video.play();if(promise&&promise.catch)promise.catch(()=>{});
-      }else video.pause();
-    });
-  },{threshold:[0,0.25,0.55,0.75,1]});
-  feedVideos.forEach(video=>videoObserver.observe(video));
+ if(videoObserver){videoObserver.disconnect();videoObserver=null}const feedVideos=[...document.querySelectorAll(".feed-video")];feedVideos.forEach(v=>{v.muted=true;v.playsInline=true;v.loop=true});
+ if(!("IntersectionObserver"in window)){feedVideos.forEach(v=>{const p=v.play();if(p?.catch)p.catch(()=>{})});return}
+ videoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.55){feedVideos.forEach(other=>{if(other!==video)other.pause()});const p=video.play();if(p?.catch)p.catch(()=>{})}else video.pause()}),{threshold:[0,.25,.55,.75,1]});feedVideos.forEach(v=>videoObserver.observe(v))
 }
-
 async function loadVideos(){
-  const root=document.getElementById("results");
-  root.innerHTML=`<div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading videos...</div>`;
-  try{
-    const data=await api("/posts");
-    let posts=Array.isArray(data)?data:
-      (Array.isArray(data.posts)?data.posts:
-      (Array.isArray(data.items)?data.items:
-      (Array.isArray(data.data)?data.data:
-      (Array.isArray(data.data?.posts)?data.data.posts:[]))));
-    allVideos=posts.map(normalize).filter(post=>post.id&&post.src&&post.type==="video");
-    render();
-    if(posts.length&&!allVideos.length){
-      root.innerHTML=`<div class="state"><i class="fa-solid fa-circle-info"></i><br>পোস্ট পাওয়া গেছে, কিন্তু ভিডিওর media URL/type মেলেনি।<br><br><button class="secondary" onclick="loadVideos()">Retry</button></div>`;
-    }
-  }catch(error){
-    root.innerHTML=`<div class="state"><i class="fa-solid fa-triangle-exclamation"></i><br>${esc(error.message)}<br><br><button class="secondary" onclick="loadVideos()">Retry</button></div>`;
-    showToast(error.message);
-  }
+ const root=document.getElementById("results");root.innerHTML='<div class="state"><i class="fa-solid fa-spinner fa-spin"></i><br>Loading videos...</div>';
+ try{
+  const data=await api("/posts");const posts=Array.isArray(data)?data:Array.isArray(data.posts)?data.posts:Array.isArray(data.items)?data.items:Array.isArray(data.data)?data.data:Array.isArray(data.data?.posts)?data.data.posts:[];
+  allVideos=posts.map(normalize).filter(p=>p.id&&p.src&&p.type==="video");render();
+  if(posts.length&&!allVideos.length)root.innerHTML='<div class="state"><i class="fa-solid fa-circle-info"></i><br>পোস্ট পাওয়া গেছে, কিন্তু ভিডিওর media URL/type মেলেনি।<br><br><button class="secondary" onclick="loadVideos()">Retry</button></div>';
+ }catch(error){root.innerHTML='<div class="state"><i class="fa-solid fa-triangle-exclamation"></i><br>'+esc(error.message)+'<br><br><button class="secondary" onclick="loadVideos()">Retry</button></div>';showToast(error.message)}
 }
-
 window.addEventListener("scroll",()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()},{passive:true});
 window.addEventListener("resize",()=>{if(window.updateNativeAdSlots)window.updateNativeAdSlots()});
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden)document.querySelectorAll(".feed-video").forEach(video=>video.pause());
-  else{setupVideoPlayback();if(window.updateNativeAdSlots)window.updateNativeAdSlots()}
-});
-
-loadVideos();
+document.addEventListener("visibilitychange",()=>{if(document.hidden)document.querySelectorAll(".feed-video").forEach(v=>v.pause());else{setupVideoPlayback();if(window.updateNativeAdSlots)window.updateNativeAdSlots()}});
+(async()=>{await loadCurrentUserId();await loadVideos()})();
 </script>
 </body>
 </html>
