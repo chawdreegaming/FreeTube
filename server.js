@@ -1601,9 +1601,17 @@ app.get("/api/notifications", requireAuth, async (req, res, next) => {
   try {
     const id = String(req.user.id);
     const result = await pool.query(
-      `SELECT n.*,u.username AS actor_username
-       FROM ft_notifications n LEFT JOIN users u ON u.id::text=n.actor_id
-       WHERE n.recipient_id=$1 ORDER BY n.id DESC LIMIT 100`,
+      `SELECT
+         n.*,
+         u.username AS actor_username,
+         p.display_name AS actor_display_name,
+         p.avatar_url AS actor_avatar_url
+       FROM ft_notifications n
+       LEFT JOIN users u ON u.id::text=n.actor_id
+       LEFT JOIN ft_profiles p ON p.user_id=n.actor_id
+       WHERE n.recipient_id=$1
+       ORDER BY n.id DESC
+       LIMIT 100`,
       [id]
     );
 
