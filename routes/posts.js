@@ -441,13 +441,22 @@ module.exports = function registerPostRoutes(app, deps) {
   app.post("/api/posts/:id/report", requireAuth, async (req, res, next) => {
     try {
       const id = Number.parseInt(req.params.id, 10);
-      const reason = cleanText(req.body.reason, 500);
-      if (!Number.isSafeInteger(id) || id <= 0 || reason.length < 3) {
-        return res.status(400).json({ error: "A valid post ID and report reason are required." });
+      const allowedReasons = [
+        "spam", "harassment", "hate_speech", "nudity", "violence",
+        "false_information", "impersonation", "copyright", "other"
+      ];
+      const category = cleanText(req.body.category || req.body.reason, 80).toLowerCase();
+      const details = cleanText(req.body.details || req.body.description || "", 2000);
+      if (!Number.isSafeInteger(id) || id <= 0 || !allowedReasons.includes(category)) {
+        return res.status(400).json({
+          error: "Choose a valid report category.",
+          allowed_reasons: allowedReasons
+        });
       }
 
       const post = await pool.query(
-        "SELECT id,user_id FROM ft_posts WHERE id=$1", [id]
+        `SELECT id,user_id,content,media_url,media_type,created_at
+         FROM ft_posts WHERE id=$1`, [id]
       );
       if (!post.rowCount) return res.status(404).json({ error: "Post not found." });
       if (String(post.rows[0].user_id) === String(req.user.id)) {
@@ -455,24 +464,26 @@ module.exports = function registerPostRoutes(app, deps) {
       }
 
       try {
-        await pool.query(
-          `INSERT INTO ft_post_reports(post_id,reporter_id,reason)
-           VALUES($1,$2,$3)`,
-          [id, String(req.user.id), reason]
+        const inserted = await pool.query(
+          `INSERT INTO ft_post_reports(post_id,reporter_id,reason,reason_category,details)
+           VALUES($1,$2,$3,$4,$5)
+           RETURNING id,post_id,reporter_id,reason,reason_category,details,status,created_at`,
+          [id, String(req.user.id), category, category, details || null]
         );
+        res.status(201).json({
+          message: "Report submitted to Admin and authorized Moderators for review.",
+          report: inserted.rows[0]
+        });
       } catch (e) {
         if (e.code === "23505") {
           return res.status(409).json({ error: "You have already reported this post." });
         }
         throw e;
       }
-
-      res.status(201).json({ message: "Report submitted for review." });
     } catch (e) {
       next(e);
     }
   });
-
 
   app.post("/api/posts/:id/reaction", requireAuth, async(req,res,next)=>{
     const id=Number.parseInt(req.params.id,10), reaction=cleanText(req.body.reaction,16).toLowerCase();
@@ -492,4 +503,5 @@ module.exports = function registerPostRoutes(app, deps) {
     }catch(e){next(e);}
   });
 
-  };
+  return { deleteSinglePost };
+};
