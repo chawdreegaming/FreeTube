@@ -43,11 +43,11 @@ a{color:inherit;text-decoration:none}.page{width:min(100%,760px);margin:auto;pad
 <body>
 <main class="page">
 <header class="topbar">
-<a class="profile-link" href="../profile.html" aria-label="Open Profile" title="Profile">
+<a class="profile-link" href="../tournament-profile.html" aria-label="Open Tournament Profile" title="Profile">
 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c.6-3.5 3.1-5.5 7-5.5s6.4 2 7 5.5"></path></svg>
 </a>
 <div class="brand"><div class="brand-mark">B<span style="color:#ffb4d5">V</span>G</div><div class="brand-name">BOYS VS GIRLS<span>TOURNAMENT ARENA</span></div></div>
-<a class="balance" href="../wallet.html" aria-label="Open Wallet"><span class="balance-icon">৳</span><span><small>My Balance</small><strong id="balanceAmount">৳ 0.00</strong></span></a>
+<a class="balance" href="../tournament-profile.html" aria-label="Open Tournament Wallet"><span class="balance-icon">৳</span><span><small>My Balance</small><strong id="balanceAmount">৳ 0.00</strong></span></a>
 </header>
 
 <section class="hero"><div class="hero-content"><div class="eyebrow"><span class="live-dot"></span> COMPETE • PLAY • WIN</div><h1>CHOOSE YOUR <span>ARENA</span></h1><p>Select your favourite game and explore the tournaments. Join the battle and show your skills!</p></div></section>
@@ -72,8 +72,56 @@ a{color:inherit;text-decoration:none}.page{width:min(100%,760px);margin:auto;pad
 <footer class="footer">POWERED BY <strong>BOYS VS GIRLS</strong> • TOURNAMENT ARENA</footer>
 </main>
 <script>
-/* Connect this display to the server wallet API.
-   Do not store wallet balances in LocalStorage. */
+"use strict";
+const API_BASE_URL = "https://freetube-backend-a222.onrender.com/api";
+const TOKEN_KEY = "freetube_access_token";
+
+function getTournamentToken() {
+  return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || "";
+}
+
+async function loadTournamentBalance() {
+  const balanceEl = document.getElementById("balanceAmount");
+  const token = getTournamentToken();
+
+  if (!token) {
+    balanceEl.textContent = "Login Required";
+    return;
+  }
+
+  try {
+    const response = await fetch(API_BASE_URL + "/tournament/wallet", {
+      method: "GET",
+      headers: {
+        "Accept": "application/json",
+        "Authorization": "Bearer " + token
+      },
+      credentials: "omit",
+      cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401) {
+      balanceEl.textContent = "Login Required";
+      return;
+    }
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to load balance.");
+    }
+
+    const amount = Number(data.wallet && data.wallet.balance || 0);
+    balanceEl.textContent = "৳ " + amount.toLocaleString("en-BD", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  } catch (error) {
+    console.error("Tournament wallet:", error);
+    balanceEl.textContent = "Unavailable";
+  }
+}
+
+loadTournamentBalance();
 </script>
 </body>
 </html>
