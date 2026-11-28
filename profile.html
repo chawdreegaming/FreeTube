@@ -304,6 +304,21 @@ input[type=file]{display:none}
   .btn{font-size:11px;padding:11px 6px}
   .nav-item{font-size:9px}
 }
+
+.post-actions{display:flex;align-items:center;gap:0;margin-top:10px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5px 0}
+.post-action{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:9px;background:transparent;color:#c9c5df;font-size:13px;font-weight:800}
+.post-action:hover{background:rgba(255,255,255,.06);color:#fff}
+.post-action.loved{color:var(--pink)}
+.post-action i{font-size:16px}
+.post-comments{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.12)}
+.post-comments[hidden]{display:none}
+.comment-list{display:grid;gap:9px;margin-bottom:10px}
+.comment-item{font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.comment-item strong{color:#b9a5ff;margin-right:5px}
+.comment-form{display:flex;gap:7px}
+.comment-form input{min-width:0;flex:1;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--text);outline:none}
+.comment-form button{border:0;border-radius:9px;padding:0 13px;background:var(--gradient);color:#17142e;font-weight:900}
+
 </style>
 </head>
 
@@ -834,12 +849,113 @@ async function loadPostsForViewedUser(){
     card.append(media)
    }
    const meta=document.createElement("div");meta.className="post-metadata muted";
-   [["fa-regular fa-heart",post.like_count],["fa-regular fa-comment",post.comment_count],["fa-regular fa-eye",post.view_count]].forEach(([icon,value])=>{
-    const item=document.createElement("span"),i=document.createElement("i");
-    i.className=icon;item.append(i,document.createTextNode(" "+(Number(value)||0)));meta.append(item)
-   });
+   const initialReactionCounts=post.reaction_counts||{};
+   const loveCount=Number(initialReactionCounts.love??post.love_count??post.like_count)||0;
+   const commentCount=Number(post.comment_count)||0;
+   const viewCount=Number(post.view_count)||0;
+   const loveMeta=document.createElement("span");
+   const loveMetaIcon=document.createElement("i");loveMetaIcon.className="fa-solid fa-heart";
+   const loveMetaValue=document.createTextNode(" "+loveCount);
+   loveMeta.append(loveMetaIcon,loveMetaValue);
+   const commentMeta=document.createElement("span");
+   const commentMetaIcon=document.createElement("i");commentMetaIcon.className="fa-regular fa-comment";
+   const commentMetaValue=document.createTextNode(" "+commentCount);
+   commentMeta.append(commentMetaIcon,commentMetaValue);
+   const viewMeta=document.createElement("span");
+   const viewMetaIcon=document.createElement("i");viewMetaIcon.className="fa-regular fa-eye";
+   viewMeta.append(viewMetaIcon,document.createTextNode(" "+viewCount));
+   meta.append(loveMeta,commentMeta,viewMeta);
    if(!card.dataset.hasMedia)card.dataset.hasMedia="0";
    card.append(meta);
+
+   const postId=String(post.id??post.post_id??"");
+   const actions=document.createElement("div");actions.className="post-actions";
+   const loveButton=document.createElement("button");loveButton.type="button";
+   const initiallyLoved=post.reaction==="love"||post.my_reaction==="love"||post.liked===true;
+   loveButton.className="post-action"+(initiallyLoved?" loved":"");
+   loveButton.setAttribute("aria-pressed",String(initiallyLoved));
+   loveButton.innerHTML='<i class="fa-solid fa-heart"></i><span>Love</span>';
+   const commentButton=document.createElement("button");commentButton.type="button";commentButton.className="post-action";
+   commentButton.innerHTML='<i class="fa-regular fa-comment"></i><span>Comment</span>';
+   const shareButton=document.createElement("button");shareButton.type="button";shareButton.className="post-action";
+   shareButton.innerHTML='<i class="fa-solid fa-share"></i><span>Share</span>';
+   actions.append(loveButton,commentButton,shareButton);card.append(actions);
+
+   const commentsBox=document.createElement("section");commentsBox.className="post-comments";commentsBox.hidden=true;
+   const commentList=document.createElement("div");commentList.className="comment-list";
+   const commentForm=document.createElement("form");commentForm.className="comment-form";
+   const commentInput=document.createElement("input");commentInput.type="text";commentInput.maxLength=2000;commentInput.placeholder="Write a comment...";
+   const sendComment=document.createElement("button");sendComment.type="submit";sendComment.textContent="Send";
+   commentForm.append(commentInput,sendComment);commentsBox.append(commentList,commentForm);card.append(commentsBox);
+
+   loveButton.addEventListener("click",async()=>{
+    if(!getToken())return notify("Please log in first.");
+    if(!postId)return notify("Post ID is missing.");
+    loveButton.disabled=true;
+    try{
+     const result=await apiRequest("/posts/"+encodeURIComponent(postId)+"/reaction",{method:"POST",body:JSON.stringify({reaction:"love"})});
+     const loved=result.reaction==="love";
+     loveButton.classList.toggle("loved",loved);
+     loveButton.setAttribute("aria-pressed",String(loved));
+     const counts=result.reaction_counts||{};
+     loveMetaValue.textContent=" "+(Number(counts.love)||0);
+    }catch(error){notify("Love failed: "+error.message)}
+    finally{loveButton.disabled=false}
+   });
+
+   let commentsLoaded=false;
+   commentButton.addEventListener("click",async()=>{
+    commentsBox.hidden=!commentsBox.hidden;
+    if(commentsBox.hidden||commentsLoaded)return;
+    commentList.textContent="Loading comments...";
+    try{
+     const result=await apiRequest("/posts/"+encodeURIComponent(postId)+"/comments");
+     const comments=Array.isArray(result.comments)?result.comments:[];
+     commentList.replaceChildren();
+     if(!comments.length){commentList.textContent="No comments yet."}
+     else comments.forEach(item=>{
+      const line=document.createElement("div");line.className="comment-item";
+      const who=document.createElement("strong");who.textContent=item.display_name||item.username||"User";
+      const body=document.createElement("span");body.textContent=item.content||"";
+      line.append(who,body);commentList.append(line)
+     });
+     commentsLoaded=true;
+    }catch(error){commentList.textContent="Could not load comments: "+error.message}
+   });
+
+   commentForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const content=commentInput.value.trim();if(!content)return;
+    if(!getToken())return notify("Please log in first.");
+    sendComment.disabled=true;
+    try{
+     const result=await apiRequest("/posts/"+encodeURIComponent(postId)+"/comments",{method:"POST",body:JSON.stringify({content})});
+     const item=result.comment||{content,username:"You"};
+     const line=document.createElement("div");line.className="comment-item";
+     const who=document.createElement("strong");who.textContent=item.display_name||item.username||"You";
+     const body=document.createElement("span");body.textContent=item.content||content;
+     line.append(who,body);
+     if(!commentsLoaded){commentList.replaceChildren();commentsLoaded=true}
+     commentList.append(line);
+     commentInput.value="";
+     commentMetaValue.textContent=" "+((Number(commentMetaValue.textContent.trim())||0)+1);
+    }catch(error){notify("Comment failed: "+error.message)}
+    finally{sendComment.disabled=false}
+   });
+
+   shareButton.addEventListener("click",async()=>{
+    if(!getToken())return notify("Please log in first.");
+    if(!postId)return notify("Post ID is missing.");
+    const caption=window.prompt("Add a caption (optional):","");
+    if(caption===null)return;
+    shareButton.disabled=true;
+    try{
+     const result=await apiRequest("/posts/"+encodeURIComponent(postId)+"/share",{method:"POST",body:JSON.stringify({caption})});
+     notify(result.message||"Post shared to your profile.");
+     shareButton.querySelector("span").textContent="Shared";
+    }catch(error){notify("Share failed: "+error.message)}
+    finally{shareButton.disabled=false}
+   });
    if(post.created_at){
     const dateText=document.createElement("p");dateText.className="muted";dateText.style.marginTop="8px";
     const date=new Date(post.created_at);
