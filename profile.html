@@ -36,7 +36,7 @@ button,input,textarea{font:inherit}
 button{cursor:pointer;color:inherit}
 button:disabled{opacity:.55;cursor:wait}
 a{color:inherit;text-decoration:none}
-.app{max-width:600px;margin:auto;min-height:100dvh;padding-bottom:100px}
+.app{max-width:900px;margin:auto;min-height:100dvh;padding-bottom:100px}
 .gradient-text{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .topbar{
@@ -231,6 +231,70 @@ input[type=file]{display:none}
   border-radius:12px;font-size:12px;display:none;width:max-content;max-width:90%;
   text-align:center;box-shadow:0 8px 25px #0005;
 }
+
+/* Facebook-inspired profile layout — keeps the Boys vs Girls dark theme */
+.profile-shell{max-width:860px;margin:0 auto;background:rgba(16,15,32,.45)}
+.cover-container{height:300px;border-radius:0 0 16px 16px}
+.cover-photo{object-position:center 42%}
+.cover-container:after{content:"";position:absolute;inset:auto 0 0;height:95px;background:linear-gradient(transparent,rgba(10,9,23,.35));pointer-events:none}
+.profile-header-section{
+ text-align:left;padding:0 25px 18px;position:relative;
+ background:linear-gradient(180deg,rgba(25,24,46,.86),rgba(16,15,32,.72));
+ border-bottom:1px solid var(--border)
+}
+.profile-identity{display:flex;align-items:flex-end;gap:20px;min-height:120px;padding-bottom:12px}
+.avatar-container{width:168px;height:168px;flex:0 0 168px;margin:-72px 0 0 8px}
+.avatar{border-width:5px;box-shadow:0 0 0 2px rgba(167,139,250,.72),0 10px 30px rgba(0,0,0,.38)}
+.avatar-upload-btn{width:39px;height:39px;font-size:14px}
+.identity-copy{min-width:0;flex:1;padding:0 0 8px}
+.profile-name{justify-content:flex-start;font-size:30px;line-height:1.2}
+.handle-text{font-size:14px;margin-top:7px}
+.follow-stats{margin:9px 0 0;font-size:14px}
+.bio-text{margin:3px 0 0;max-width:none;text-align:left;font-size:14px}
+.profile-lower{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-top:13px;border-top:1px solid var(--border)}
+.action-row{margin:0;justify-content:flex-end;flex:1}
+.action-row .btn{flex:0 1 170px;min-height:42px}
+.action-row .btn-icon{flex:0 0 45px}
+.profile-tabs{display:flex;align-items:center;gap:4px;padding:0 18px;background:rgba(25,24,46,.92);border-bottom:1px solid var(--border);position:sticky;top:61px;z-index:20;overflow-x:auto;scrollbar-width:none}
+.profile-tabs::-webkit-scrollbar{display:none}
+.profile-tab{flex:0 0 auto;min-width:85px;padding:17px 15px 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font-size:13px;font-weight:800}
+.profile-tab.active{color:#b9a5ff;border-bottom-color:var(--purple)}
+.profile-tab:hover{background:rgba(255,255,255,.035);color:#fff}
+.profile-content{padding:4px 0 20px}
+.panel{margin:14px 18px 0;border-radius:15px}
+#friendsPanel a{justify-content:space-between}
+#myPosts .post-card{padding:16px 0}
+.post-card{background:transparent}
+.post-author img{width:42px;height:42px}
+.post-author strong{font-size:13px}
+.post-content{font-size:15px}
+.post-card img.post-media,.post-card video.post-media{max-height:560px;border-radius:13px}
+.profile-tab-empty{display:none;text-align:center;padding:24px;color:var(--muted);font-size:12px}
+@media(max-width:650px){
+ .app{max-width:100%}
+ .cover-container{height:235px;border-radius:0}
+ .profile-header-section{padding:0 14px 15px}
+ .profile-identity{align-items:flex-end;gap:12px;min-height:108px}
+ .avatar-container{width:132px;height:132px;flex:0 0 132px;margin:-58px 0 0 2px}
+ .profile-name{font-size:23px;gap:5px}
+ .handle-text{font-size:12px}
+ .follow-stats{font-size:12px}
+ .profile-lower{align-items:stretch;flex-direction:column;gap:10px}
+ .profile-lower .bio-text{order:0}
+ .profile-lower .action-row{order:1;justify-content:stretch}
+ .action-row .btn{flex:1}
+ .profile-tabs{top:61px;padding:0 7px}
+ .profile-tab{min-width:74px;padding:15px 10px 12px;font-size:12px}
+ .panel{margin:11px 10px 0;padding:14px}
+}
+@media(max-width:390px){
+ .cover-container{height:205px}
+ .avatar-container{width:112px;height:112px;flex-basis:112px;margin-top:-49px}
+ .profile-identity{min-height:92px}
+ .profile-name{font-size:20px}
+ .profile-tab{min-width:67px;padding-left:8px;padding-right:8px}
+}
+
 @media(max-width:380px){
   .brand-title{font-size:14px}
   .brand-logo{width:35px;height:35px}
@@ -267,36 +331,47 @@ input[type=file]{display:none}
 </section>
 
 <section class="profile-header-section">
-  <div class="avatar-container">
-    <img id="profileAvatar" class="avatar" src="https://placehold.co/120x120/302c50/ffffff?text=BG" alt="Profile photo">
-    <label for="avatarInput" class="avatar-upload-btn" id="avatarUploadLabel" aria-label="Change profile photo"><i class="fa-solid fa-camera"></i></label>
-    <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp,image/gif">
+  <div class="profile-identity">
+    <div class="avatar-container">
+      <img id="profileAvatar" class="avatar" src="https://placehold.co/120x120/302c50/ffffff?text=BG" alt="Profile photo">
+      <label for="avatarInput" class="avatar-upload-btn" id="avatarUploadLabel" aria-label="Change profile photo"><i class="fa-solid fa-camera"></i></label>
+      <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp,image/gif">
+    </div>
+    <div class="identity-copy">
+      <div class="profile-name">
+        <span id="username">User</span>
+        <span id="adminBadge" class="admin-badge hidden"><i class="fa-solid fa-shield-halved"></i> ADMIN</span>
+        <i class="fa-solid fa-circle-check verified-badge hidden" id="verifiedBadge" title="Verified"></i>
+      </div>
+      <div id="handle" class="handle-text">@username</div>
+      <div class="follow-stats"><span id="followersCount">0</span> followers <span style="color:var(--muted)">·</span> <span id="followingCount">0</span> following</div>
+    </div>
   </div>
-
-  <div class="profile-name">
-    <span id="username">User</span>
-    <span id="adminBadge" class="admin-badge hidden"><i class="fa-solid fa-shield-halved"></i> ADMIN</span>
-    <i class="fa-solid fa-circle-check verified-badge hidden" id="verifiedBadge" title="Verified"></i>
+  <div class="profile-lower">
+    <p class="bio-text" id="bioText">Welcome to Boys vs Girls 💙💗!</p>
+    <div class="action-row" id="ownActions">
+      <button class="btn btn-admin hidden" id="dashboardButton" type="button"><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</button>
+      <button class="btn" id="homeButton" type="button"><i class="fa-solid fa-house"></i> Home</button>
+      <button class="btn btn-icon" id="editButton" aria-label="Edit profile" type="button"><i class="fa-solid fa-pen"></i></button>
+    </div>
+    <div class="action-row hidden" id="otherActions">
+      <button class="btn btn-primary" id="followButton" type="button"><i class="fa-solid fa-user-plus"></i> Follow</button>
+      <button class="btn" id="messageButton" type="button"><i class="fa-regular fa-paper-plane"></i> Message</button>
+    </div>
   </div>
-  <div id="handle" class="handle-text">@username</div>
-  <div class="follow-stats"><span id="followersCount">0</span> followers <span style="color:var(--muted)">·</span> <span id="followingCount">0</span> following</div>
-  <p class="bio-text" id="bioText">Welcome to Boys vs Girls 💙💗!</p>
-
-  <div class="action-row" id="ownActions">
-    <button class="btn btn-admin hidden" id="dashboardButton" type="button"><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</button>
-    <button class="btn" id="homeButton" type="button"><i class="fa-solid fa-house"></i> Home</button>
-    <button class="btn btn-icon" id="editButton" aria-label="Edit profile" type="button"><i class="fa-solid fa-pen"></i></button>
-  </div>
-  <div class="action-row hidden" id="otherActions">
-    <button class="btn btn-primary" id="followButton" type="button"><i class="fa-solid fa-user-plus"></i> Follow</button>
-    <button class="btn" id="messageButton" type="button"><i class="fa-regular fa-paper-plane"></i> Message</button>
-  </div>
-
   <p class="status" id="sessionStatus" role="status">Loading profile...</p>
   <button class="btn" id="retrySessionButton" style="display:none;width:100%;margin-top:10px" type="button"><i class="fa-solid fa-rotate"></i> Retry connection</button>
 </section>
 
-<section class="panel">
+<nav class="profile-tabs" aria-label="Profile sections">
+  <button class="profile-tab active" type="button" data-profile-tab="posts"><i class="fa-solid fa-table-list"></i> Posts</button>
+  <button class="profile-tab" type="button" data-profile-tab="about"><i class="fa-regular fa-circle-user"></i> About</button>
+  <button class="profile-tab" type="button" data-profile-tab="friends"><i class="fa-solid fa-user-group"></i> Friends</button>
+  <button class="profile-tab" type="button" data-profile-tab="photos"><i class="fa-regular fa-images"></i> Photos</button>
+</nav>
+
+<div class="profile-content">
+<section class="panel" id="personalPanel" hidden>
   <div class="panel-title">
     <span class="panel-title-main"><i class="fa-regular fa-id-card"></i> Personal details</span>
     <button class="inline-edit own-edit" data-edit aria-label="Edit personal details" type="button"><i class="fa-solid fa-pen"></i></button>
@@ -306,7 +381,7 @@ input[type=file]{display:none}
   <div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-cake-candles"></i></span><span>Birthday<br><strong id="birthdayText">Not added</strong></span></div>
 </section>
 
-<section class="panel">
+<section class="panel" id="workPanel" hidden>
   <div class="panel-title">
     <span class="panel-title-main"><i class="fa-solid fa-graduation-cap"></i> Work &amp; Education</span>
     <button class="inline-edit own-edit" data-edit aria-label="Edit work and education" type="button"><i class="fa-solid fa-pen"></i></button>
@@ -315,19 +390,21 @@ input[type=file]{display:none}
   <div class="detail-item"><span class="detail-icon"><i class="fa-solid fa-book-open"></i></span><span><strong id="educationText">Not added</strong><br><span class="muted">Education</span></span></div>
 </section>
 
-<section class="panel" style="margin-top:14px">
+<section class="panel" id="friendsPanel" hidden style="margin-top:14px">
   <a href="friends.html" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border-radius:12px;background:linear-gradient(120deg,rgba(96,165,250,.18),rgba(167,139,250,.2),rgba(251,113,133,.16));border:1px solid var(--border);font-weight:800">
     <i class="fa-solid fa-user-group" style="color:var(--purple)"></i> Friends · Find and manage friends <i class="fa-solid fa-chevron-right"></i>
   </a>
 </section>
 
-<section class="panel">
+<section class="panel" id="postsPanel">
   <div class="panel-title">
     <span class="panel-title-main"><i class="fa-solid fa-images"></i> Posts</span>
     <span id="postCount" class="posts-count">0 posts</span>
   </div>
   <div id="myPosts"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-spinner spinner"></i></div>Loading posts...</div></div>
 </section>
+<div id="photosEmpty" class="profile-tab-empty">No photos found in this profile yet.</div>
+</div>
 
 </div>
 
@@ -748,6 +825,7 @@ async function loadPostsForViewedUser(){
    const mediaURL=String(firstNonEmpty(post.media_url,post.image_url,post.video_url)||"").trim();
    const mediaType=String(post.media_type||post.type||"").toLowerCase();
    if(mediaURL){
+    card.dataset.hasMedia="1";
     const isVideo=mediaType.includes("video")||/\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(mediaURL);
     const media=document.createElement(isVideo?"video":"img");
     media.className="post-media";media.src=mediaURL;media.alt=isVideo?"Post video":"Post image";
@@ -760,6 +838,7 @@ async function loadPostsForViewedUser(){
     const item=document.createElement("span"),i=document.createElement("i");
     i.className=icon;item.append(i,document.createTextNode(" "+(Number(value)||0)));meta.append(item)
    });
+   if(!card.dataset.hasMedia)card.dataset.hasMedia="0";
    card.append(meta);
    if(post.created_at){
     const dateText=document.createElement("p");dateText.className="muted";dateText.style.marginTop="8px";
@@ -774,6 +853,24 @@ async function loadPostsForViewedUser(){
   box.innerHTML='<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>Could not load posts: '+esc(error.message)+'</div>'
  }
 }
+
+function activateProfileTab(tab){
+ const tabs=[...document.querySelectorAll('[data-profile-tab]')];
+ tabs.forEach(button=>button.classList.toggle('active',button.dataset.profileTab===tab));
+ const posts=$('postsPanel'),personal=$('personalPanel'),work=$('workPanel'),friends=$('friendsPanel'),empty=$('photosEmpty');
+ posts.hidden=!(tab==='posts'||tab==='photos');
+ personal.hidden=tab!=='about';work.hidden=tab!=='about';friends.hidden=tab!=='friends';
+ empty.style.display='none';
+ if(tab==='photos'){
+  const cards=[...posts.querySelectorAll('.post-card')];let shown=0;
+  cards.forEach(card=>{const has=card.dataset.hasMedia==='1';card.style.display=has?'':'none';if(has)shown++});
+  empty.style.display=shown?'none':'block';
+ }else if(tab==='posts'){
+  posts.querySelectorAll('.post-card').forEach(card=>card.style.display='');
+ }
+}
+document.querySelectorAll('[data-profile-tab]').forEach(button=>button.addEventListener('click',()=>activateProfileTab(button.dataset.profileTab)));
+
 window.addEventListener("DOMContentLoaded",()=>{
  if(targetUsername)document.title="Boys vs Girls 💙💗 - @"+targetUsername;
  loadProfile()
