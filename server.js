@@ -363,6 +363,25 @@ async function initializeDatabase() {
       UNIQUE(post_id, reporter_id)
     );
 
+    -- Additive report metadata: preserve existing reports while storing full user submissions and decisions.
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS reason_category VARCHAR(80);
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS details TEXT;
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS reviewed_by TEXT;
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS reviewed_at TIMESTAMPTZ;
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS resolution VARCHAR(30);
+    ALTER TABLE ft_post_reports ADD COLUMN IF NOT EXISTS moderator_note TEXT;
+
+    CREATE TABLE IF NOT EXISTS ft_post_report_actions (
+      id BIGSERIAL PRIMARY KEY,
+      report_id BIGINT NOT NULL,
+      post_id BIGINT NOT NULL,
+      action VARCHAR(30) NOT NULL,
+      reviewed_by TEXT NOT NULL,
+      moderator_note TEXT,
+      report_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
     CREATE TABLE IF NOT EXISTS ft_post_views (
       post_id BIGINT NOT NULL REFERENCES ft_posts(id) ON DELETE CASCADE,
       user_id TEXT NOT NULL,
