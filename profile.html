@@ -320,11 +320,17 @@ input[type=file]{display:none}
 .comment-form button{border:0;border-radius:9px;padding:0 13px;background:var(--gradient);color:#17142e;font-weight:900}
 
 
-/* Updated compact profile header and in-page Profile Settings */
-.profile-topbar{height:62px;padding:8px 14px;display:grid;grid-template-columns:44px 1fr 44px;gap:8px;background:rgba(10,9,18,.94);border-bottom:1px solid rgba(255,255,255,.08)}
-.profile-topbar .icon-button{width:44px;height:44px;border-radius:50%;background:#292833;border:1px solid rgba(255,255,255,.13);font-size:17px}
-.topbar-page-title{text-align:center;font-size:20px;font-weight:850;letter-spacing:-.3px;color:#fff}
-.menu-button-top{justify-self:end}
+
+/* Profile: no top header; three-dot menu overlays the cover photo */
+.cover-menu-button{
+  position:absolute;top:14px;right:14px;z-index:5;
+  width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.28);border-radius:50%;
+  color:#fff;background:rgba(20,18,35,.58);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 4px 18px rgba(0,0,0,.22);font-size:20px;
+}
+.cover-menu-button:active{transform:scale(.96)}
 .profile-settings-screen{display:none;position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;padding-bottom:30px}
 .profile-settings-screen.open{display:block}
 .profile-settings-header{height:62px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;padding:8px 14px;background:rgba(10,9,18,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
@@ -340,20 +346,19 @@ input[type=file]{display:none}
 .settings-option-copy strong{font-size:14px;font-weight:850}
 .settings-option-copy small{font-size:11px;color:var(--muted);line-height:1.5}
 .settings-chevron{color:var(--muted);font-size:12px}
-@media(max-width:380px){.topbar-page-title{font-size:18px}.profile-topbar{padding-left:10px;padding-right:10px}}
-\n</style>
+
+</style>
 </head>
 
 <body>
 <div class="app">
 
-<header class="topbar profile-topbar">
-  <button class="icon-button back-button" id="backButton" type="button" aria-label="Go back"><i class="fa-solid fa-arrow-left"></i></button>
-  <div class="topbar-page-title">Boys vs Girl</div>
-  <button class="icon-button menu-button-top" id="menuToggle" type="button" aria-label="Open profile settings" title="Profile settings"><i class="fa-solid fa-ellipsis-vertical"></i></button>
-</header>
+
 
 <section class="cover-container">
+  <button class="cover-menu-button" id="menuToggle" type="button" aria-label="Profile settings" title="Profile settings">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </button>
   <img id="coverPhoto" class="cover-photo" src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800" alt="Cover photo">
   <label for="coverInput" class="cover-upload-btn" id="coverUploadLabel"><i class="fa-solid fa-camera"></i> Edit cover</label>
   <input type="file" id="coverInput" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -464,6 +469,8 @@ input[type=file]{display:none}
     </form>
   </div>
 </div>
+
+
 
 <section class="profile-settings-screen" id="profileSettingsScreen" aria-hidden="true">
   <header class="profile-settings-header">
@@ -753,28 +760,25 @@ function closeProfileSettings(){
 }
 $("menuToggle").addEventListener("click",openProfileSettings);
 $("closeProfileSettings").addEventListener("click",closeProfileSettings);
-$("backButton").addEventListener("click",()=>{
- if(history.length>1)history.back();else location.href="home.html";
-});
 $("professionalToolsOption").addEventListener("click",()=>{
  closeProfileSettings();
  if(isOwnProfile&&isAdminAccount)location.href="admin.html";
  else notify("Professional tools are not available for this account yet.");
 });
 $("profileContentOption").addEventListener("click",()=>{
- closeProfileSettings();activateProfileTab("posts");
+ closeProfileSettings();
+ activateProfileTab("posts");
  $("postsPanel").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("sharingOption").addEventListener("click",async()=>{
  const url=location.href;
  try{
-  if(navigator.share)await navigator.share({title:"Boys vs Girl Profile",url});
+  if(navigator.share)await navigator.share({title:"Boys vs Girls Profile",url});
   else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);notify("Profile link copied.");}
-  else{window.prompt("Copy your profile link:",url);}
+  else window.prompt("Copy your profile link:",url);
  }catch(error){if(error.name!=="AbortError")notify("Could not share profile link.");}
 });
 $("privacyOption").addEventListener("click",()=>location.href="settings.html");
-$("messagesButton").addEventListener("click",()=>location.href="inbox.html");
 $("editButton").addEventListener("click",openEditModal);
 $("homeButton").addEventListener("click",()=>location.href="home.html");
 $("dashboardButton").addEventListener("click",()=>{
