@@ -33,9 +33,9 @@ button:focus-visible{outline:2px solid #35c7ff;outline-offset:2px}
 .feed{padding-top:8px;overflow-anchor:none}
 .post-media-container img{height:auto}
 .post-card{content-visibility:auto;contain-intrinsic-size:auto 560px;background:var(--panel);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:10px}
-.ad-banner-slot{width:100%;min-height:50px;margin:6px 0 10px;padding:4px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#171329aa;border-top:1px solid #ffffff0b;border-bottom:1px solid #ffffff0b}
+.ad-banner-slot{width:100%;min-height:50px;margin:3px 0 6px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#17132988;border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08}
 .ad-banner-label{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.ad-banner-slot iframe{max-width:100%;border:0}
+.ad-banner-slot iframe{display:block;max-width:100%;border:0;margin:0 auto}
 .post-header{display:flex;align-items:center;justify-content:space-between;padding:12px 15px 8px}
 .post-user-info{display:flex;align-items:center;gap:10px;min-width:0}
 .post-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
@@ -55,8 +55,8 @@ button:focus-visible{outline:2px solid #35c7ff;outline-offset:2px}
 .post-media-container video{background:#000}
 .sound-toggle{position:absolute;z-index:3;right:12px;top:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#000c;border:1px solid #ffffff70;font-size:17px}
 .video-error-message{padding:8px 15px;color:#ffb5b5;font-size:12px}
-.post-actions-bar{display:flex;align-items:center;justify-content:space-around;padding:5px 8px;border-top:1px solid #ffffff10}
-.post-action-btn{background:none;color:#ffffffd9;font-size:15px;font-weight:600;padding:12px 5px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;min-width:0;flex:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.post-actions-bar{display:flex;align-items:center;justify-content:space-around;padding:2px 6px;border-top:1px solid #ffffff10}
+.post-action-btn{background:none;color:#ffffffd9;font-size:14px;font-weight:600;padding:8px 4px;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:7px;min-width:0;flex:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .post-action-btn:active{background:#ffffff10}
 .post-action-btn.selected{color:#54a8ff}
 .post-action-btn.reaction-love{color:#ff687e}.post-action-btn.reaction-sad{color:#ffd166}.post-action-btn.reaction-angry{color:#ff785c}.post-action-btn.reaction-haha{color:#ffd166}
@@ -126,7 +126,7 @@ button:focus-visible{outline:2px solid #35c7ff;outline-offset:2px}
     <span class="brand-boys">Bᴏʏs</span><span class="brand-vs">vs</span><span class="brand-girls">Gɪʀʟs</span>
   </div>
   <div class="top-actions">
-    <button class="icon-btn" onclick="openAdminOrSecurity()" aria-label="Admin or security"><i class="fa-solid fa-shield-halved"></i></button>
+    <button id="adminSettingsButton" class="icon-btn" onclick="openAdminOrSecurity()" aria-label="Settings" hidden><i id="adminSettingsIcon" class="fa-solid fa-gear"></i></button>
     <button class="icon-btn heart-btn" onclick="openInbox()" aria-label="Inbox"><i class="fa-solid fa-heart"></i></button>
   </div>
 </header>
@@ -215,10 +215,10 @@ function openInbox(){if(requireLogin())location.href="inbox.html"}
 function openNotifications(){if(requireLogin())location.href="notifications.html"}
 function openFavorites(){if(requireLogin())location.href="favorites.html"}
 function openCreatePost(){if(requireLogin())location.href="create.html"}
-function openAdminOrSecurity(){if(!requireLogin())return;location.href=String(currentUser?.role||"").toLowerCase()==="admin"?"admin.html":"settings.html"}
+function openAdminOrSecurity(){if(!requireLogin())return;const role=String(currentUser?.role||currentUser?.account_role||currentUser?.user_role||"").toLowerCase();location.href=role==="admin"?"admin.html":"settings.html"}
 function findAvatar(source){
   if(!source||typeof source!=="object")return "";
-  const keys=["avatar_url","avatarUrl","profile_picture","profilePicture","profile_image","profileImage","profile_photo","profilePhoto","photo_url","photoURL","image_url","imageUrl","avatar","picture","photo","profile_pic","profilePic","user_image","userImage","thumbnail"];
+  const keys=["avatar_url","avatarUrl","profile_picture_url","profilePictureUrl","profile_picture","profilePicture","profile_image_url","profileImageUrl","profile_image","profileImage","profile_photo_url","profilePhotoUrl","profile_photo","profilePhoto","photo_url","photoURL","image_url","imageUrl","avatar","picture","photo","image","profile_pic","profilePic","user_image","userImage","thumbnail"];
   for(const key of keys){const v=source[key];if(typeof v==="string"&&v.trim())return v.trim();if(v&&typeof v==="object"){const u=v.url||v.secure_url||v.src||v.path;if(typeof u==="string"&&u.trim())return u.trim()}}
   for(const key of ["user","author","profile","data","account","me"]){if(source[key]&&typeof source[key]==="object"){const found=findAvatar(source[key]);if(found)return found}}
   return "";
@@ -250,6 +250,10 @@ function normalizePost(post){
 }
 async function loadMe(){
   const data=await api("/auth/me");currentUser=data.user||data.profile||data.data?.user||data.data||{};
+  const isAdmin=String(currentUser?.role||currentUser?.account_role||currentUser?.user_role||"").toLowerCase()==="admin";
+  const adminButton=document.getElementById("adminSettingsButton"),adminIcon=document.getElementById("adminSettingsIcon");
+  if(adminButton){adminButton.hidden=false;adminButton.setAttribute("aria-label",isAdmin?"Admin dashboard":"Settings")}
+  if(adminIcon)adminIcon.className=isAdmin?"fa-solid fa-shield-halved":"fa-solid fa-gear";
   const avatar=findAvatar(data)||findAvatar(currentUser)||FALLBACK_AVATAR;setAvatar(document.getElementById("composerAvatar"),avatar);
 }
 async function loadFeed(){
