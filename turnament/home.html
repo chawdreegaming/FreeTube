@@ -183,6 +183,88 @@ a{color:inherit;text-decoration:none}.page{width:min(100%,760px);margin:auto;pad
   }
 }
 
+
+/* Visual polish: brighter artwork, cleaner spacing and readable labels */
+.flip-section{gap:12px;margin-bottom:22px}
+.section{margin-top:17px}
+.section-head{margin:0 3px 9px;min-height:42px}
+.section-title{gap:9px}
+.game-icon{width:34px;height:34px;border-radius:11px;font-size:18px}
+.section-title h2{font-size:15px}
+.section-title p{font-size:10px}
+.count{font-size:9px;padding:6px 9px;white-space:nowrap}
+.cards{gap:9px}
+.game-card{
+  min-height:116px;
+  padding:11px 12px;
+  border-radius:16px;
+  background-color:#263b59;
+  box-shadow:0 5px 15px rgba(0,0,0,.18);
+  border-color:rgba(190,215,255,.3);
+}
+.wide-card{min-height:104px}
+.game-card:before{
+  background:linear-gradient(90deg,rgba(5,12,27,.48) 0%,rgba(5,12,27,.24) 55%,rgba(5,12,27,.08) 100%),
+             linear-gradient(0deg,rgba(5,10,23,.55) 0%,rgba(5,10,23,.03) 72%);
+  opacity:1;
+  filter:none;
+}
+.game-card:after{height:3px}
+.game-card .card-top{align-items:flex-start}
+.game-card .card-symbol{
+  font-size:25px;
+  line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.game-card .card-number{
+  padding:4px 8px;
+  background:rgba(7,15,31,.48);
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;
+  font-size:8px;
+  letter-spacing:1px;
+}
+.game-card .card-bottom{align-items:flex-end}
+.game-card .card-title{
+  font-size:13px;
+  line-height:1.2;
+  letter-spacing:.15px;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(0,0,0,.75);
+}
+.game-card .card-sub{
+  margin-top:4px;
+  font-size:8px;
+  letter-spacing:.65px;
+  color:#f0f4ff;
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+}
+.game-card .arrow{
+  width:26px;height:26px;flex-basis:26px;
+  border-radius:9px;
+  background:rgba(8,17,34,.58);
+  border:1px solid rgba(255,255,255,.28);
+}
+.game-card:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.game-card:active{transform:scale(.985)}
+.footer{margin-top:25px;font-size:9px}
+@media(min-width:600px){
+  .game-card{min-height:132px;padding:14px}
+  .wide-card{min-height:118px}
+  .game-card .card-title{font-size:15px}
+}
+@media(max-width:360px){
+  .game-card{min-height:108px;padding:10px;border-radius:14px}
+  .wide-card{min-height:96px}
+  .game-card .card-title{font-size:12px}
+}
+/* Gentle brighter treatment on all five game artworks */
+.game-card.ff{background-image:linear-gradient(90deg,rgba(8,16,30,.10),rgba(8,16,30,.02)),url("https://assets.poskota.co.id/fill/1200%3A0/medias/2026/Mar/03/freefire.jpg")}
+.game-card.cs{background-image:linear-gradient(90deg,rgba(8,16,30,.08),rgba(8,16,30,.02)),url("https://staticg.sportskeeda.com/editor/2022/02/01404-16439548188382-1920.jpg")}
+.game-card.world{background-image:linear-gradient(90deg,rgba(8,16,30,.08),rgba(8,16,30,.02)),url("https://img.gurugamer.com/resize/1200x-/2021/07/15/1885324-7d15.jpg")}
+.game-card.pubg{background-image:linear-gradient(90deg,rgba(8,16,30,.08),rgba(8,16,30,.02)),url("https://wstatic-prod-esports.pubgmobile.kr/content/20240715/XbcBm8yG.jpg")}
+.game-card.uefa{background-image:linear-gradient(90deg,rgba(8,16,30,.08),rgba(8,16,30,.02)),url("https://cdn.wallpapersafari.com/0/55/EHNPG2e.jpg")}
+
 </style>
 </head>
 <body>
